@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone } from 'lucide-react';
 import { navigation } from '../data/navigation';
 import CatalogMegaMenu from './CatalogMegaMenu';
 import MobileCatalogMenu from './MobileCatalogMenu';
@@ -135,9 +135,9 @@ export default function Navbar({ variant = 'default' }) {
         </div>
 
         <div className={styles.navActions}>
-          <a href="/programs" className={`${styles.primaryCta} ${isHome ? styles.homePrimaryCta : ''}`}>
-            <span>Explore Programs</span>
-            {isHome && <ArrowUpRight size={15} strokeWidth={2.2} />}
+          <a href="tel:+919980855683" className={`${styles.primaryCta} ${isHome ? styles.homePrimaryCta : ''}`}>
+            {isHome && <Phone size={15} strokeWidth={2.2} aria-hidden="true" />}
+            <span>Free Consultation</span>
           </a>
           
           <button 
@@ -248,7 +248,7 @@ export default function Navbar({ variant = 'default' }) {
             })}
           </ul>
           <div className={styles.mobileNavFooter}>
-             <a href="/programs" className={styles.primaryCtaMobile} onClick={() => setIsMobileMenuOpen(false)}>Explore Programs</a>
+             <a href="tel:+919980855683" className={styles.primaryCtaMobile} onClick={() => setIsMobileMenuOpen(false)}>Free Consultation</a>
           </div>
         </div>
       </div>
