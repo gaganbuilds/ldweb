@@ -22,21 +22,17 @@ export default function Hero() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentDomainIndex((prev) => (prev + 1) % DOMAINS.length);
-    }, 2500); // 2.5 seconds per domain
+    }, 2500);
     return () => clearInterval(interval);
   }, []);
 
   return (
     <section className={styles.heroSection}>
-      <div className={styles.heroBackground}>
-        <div className={styles.radialGlow}></div>
-      </div>
-      
       <div className={styles.heroContainer}>
         {/* Left Column - Content */}
         <div className={styles.heroContent}>
           <HeroAnnouncement />
-          
+
           <h1 className={styles.heroHeading}>
             <span className={styles.headingLine}>Build Skills in</span>
             <span className={styles.headingHighlightWrapper}>
@@ -48,25 +44,39 @@ export default function Hero() {
                   positionClass = styles.prevDomain;
                 }
                 return (
-                  <span 
-                    key={domain} 
+                  <span
+                    key={domain}
                     className={`${styles.headingHighlight} ${positionClass}`}
                   >
                     {domain}
                   </span>
                 );
               })}
+              <svg
+                className={styles.headingUnderline}
+                viewBox="0 0 280 14"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 10.5C74 3.5 198 1.5 278 7.5"
+                  stroke="#E8C62B"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                />
+              </svg>
             </span>
           </h1>
-          
+
           <p className={styles.heroDescription}>
             Build practical skills through industry-aligned learning, real-world projects, mentorship, internships and career-focused programs designed to help you become industry ready.
           </p>
-          
+
           <HeroActions />
           <HeroMetricCards />
         </div>
-        
+
         {/* Right Column - Visual */}
         <div className={styles.heroVisualArea}>
           <HeroVisual />

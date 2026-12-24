@@ -1,174 +1,228 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Code, Briefcase, FileText, MessageSquare, Award } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Lightbulb, Award, Play, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { SAMPLE_CERTIFICATES, CertificateCard } from './SampleCertificates';
 import styles from './LearnerJourney.module.css';
 
-const learnerJourney = [
-  { 
-    id: 1, number: '01', 
-    title: "Learn the Foundations", 
-    description: "Build strong fundamentals through structured learning in programming, AI, data and modern technology domains, with concepts explained in a practical and student-friendly way.", 
-    icon: <BookOpen strokeWidth={1.5} size={28} /> 
+const FEATURES = [
+  {
+    id: 'learning',
+    title: 'Learn by Building, Not Just Watching',
+    description:
+      'Explore practical, interactive courses with guided exercises and real-world coding challenges. Apply what you learn immediately and build confidence with every concept.',
+    ctaLabel: 'Explore Learning Programs →',
+    href: '/programs',
+    icon: Lightbulb
   },
-  { 
-    id: 2, number: '02', 
-    title: "Build Real Projects", 
-    description: "Turn concepts into practical experience through hands-on projects, problem-solving tasks and technology-focused work that helps learners build meaningful skills.", 
-    icon: <Code strokeWidth={1.5} size={28} /> 
-  },
-  { 
-    id: 3, number: '03', 
-    title: "Develop Industry Skills", 
-    description: "Learn the tools, technologies and workflows used in real-world roles across software development, data, AI, cloud and other high-demand technology domains.", 
-    icon: <Briefcase strokeWidth={1.5} size={28} /> 
-  },
-  { 
-    id: 4, number: '04', 
-    title: "Build Your Career Profile", 
-    description: "Strengthen your resume, portfolio and professional presence with projects, certifications and career-focused guidance that helps you present your skills with confidence.", 
-    icon: <FileText strokeWidth={1.5} size={28} /> 
-  },
-  { 
-    id: 5, number: '05', 
-    title: "Prepare for Opportunities", 
-    description: "Practice interviews, technical concepts and career conversations so you can approach internships, placements and industry opportunities with greater confidence.", 
-    icon: <MessageSquare strokeWidth={1.5} size={28} /> 
-  },
-  { 
-    id: 6, number: '06', 
-    title: "Learn. Intern. Grow.", 
-    description: "Apply your learning through internship and industry exposure opportunities, gaining practical experience while building the confidence to take your next career step.", 
-    icon: <Award strokeWidth={1.5} size={28} /> 
-  },
+  {
+    id: 'certifications',
+    title: 'Earn Certifications That Showcase Your Skills',
+    description:
+      'Validate your knowledge with industry-relevant certifications. Build credibility, demonstrate your practical expertise and strengthen your professional profile.',
+    ctaLabel: 'Explore Certifications →',
+    href: '/verify-certificate',
+    icon: Award
+  }
 ];
 
 export default function LearnerJourney() {
-  const originalLength = learnerJourney.length; // 6
-  const [currentIndex, setCurrentIndex] = useState(originalLength);
-  const [isTransitioning, setIsTransitioning] = useState(true);
-  const autoPlayRef = useRef(null);
-  const touchStartX = useRef(0);
-
-  // Duplicate 3 times for a seamless infinite loop track
-  const extendedJourney = [...learnerJourney, ...learnerJourney, ...learnerJourney];
-  
-  // Card step size (280px width + 30px margin) MUST match CSS mathematically to keep the curve aligned
-  const stepSizePx = 310;
-
-  const nextSlide = useCallback(() => {
-    setIsTransitioning(true);
-    setCurrentIndex(prev => prev + 1);
-  }, []);
-
-  const prevSlide = useCallback(() => {
-    setIsTransitioning(true);
-    setCurrentIndex(prev => prev - 1);
-  }, []);
-
-  // Handle infinite loop wrapping invisibly
-  const handleTransitionEnd = () => {
-    if (currentIndex >= originalLength * 2) {
-      setIsTransitioning(false);
-      setCurrentIndex(currentIndex - originalLength);
-    } else if (currentIndex < originalLength) {
-      setIsTransitioning(false);
-      setCurrentIndex(currentIndex + originalLength);
-    }
-  };
-
-  const startAutoPlay = useCallback(() => {
-    stopAutoPlay();
-    autoPlayRef.current = setInterval(nextSlide, 4000);
-  }, [nextSlide]);
-
-  const stopAutoPlay = () => {
-    if (autoPlayRef.current) clearInterval(autoPlayRef.current);
-  };
+  const [activeTab, setActiveTab] = useState('learning');
+  const [activeCertIndex, setActiveCertIndex] = useState(0);
+  const [isCertPaused, setIsCertPaused] = useState(false);
 
   useEffect(() => {
-    startAutoPlay();
-    return stopAutoPlay;
-  }, [startAutoPlay, currentIndex]);
+    if (activeTab !== 'certifications' || isCertPaused) return undefined;
 
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-    stopAutoPlay();
-  };
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
 
-  const handleTouchEnd = (e) => {
-    const touchEndX = e.changedTouches[0].clientX;
-    const diff = touchStartX.current - touchEndX;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) nextSlide();
-      else prevSlide();
-    }
-    startAutoPlay();
+    const timer = setInterval(() => {
+      setActiveCertIndex((prev) => (prev + 1) % SAMPLE_CERTIFICATES.length);
+    }, 2600);
+
+    return () => clearInterval(timer);
+  }, [activeTab, isCertPaused]);
+
+  const getRelativeSlot = (index) => {
+    const total = SAMPLE_CERTIFICATES.length;
+    const diff = (index - activeCertIndex + total) % total;
+    // Map to -1 (top), 0 (center), 1 (bottom), 2 (offscreen wrap)
+    if (diff === total - 1) return -1;
+    return diff;
   };
 
   return (
-    <section className={styles.sectionWrapper} aria-label="Learner Journey">
-      <div className={styles.container}>
-        
-        <div className={styles.leftColumn}>
-          <h2 className={styles.heading}>
-            Why Learners<br />Choose Learn Depth
-          </h2>
-          
-          <div className={styles.navButtons}>
-            <button 
-              className={styles.navButton} 
-              onClick={prevSlide} 
-              aria-label="Previous step"
-              onMouseEnter={stopAutoPlay}
-              onMouseLeave={startAutoPlay}
-            >
-              <ArrowLeft size={24} />
-            </button>
-            <button 
-              className={styles.navButton} 
-              onClick={nextSlide} 
-              aria-label="Next step"
-              onMouseEnter={stopAutoPlay}
-              onMouseLeave={startAutoPlay}
-            >
-              <ArrowRight size={24} />
-            </button>
-          </div>
-        </div>
+    <section className={styles.section} aria-labelledby="learning-model-heading">
+      {/* Subtle Perspective Grid */}
+      <div className={styles.perspectiveGridWrapper} aria-hidden="true">
+        <div className={styles.perspectiveGrid} />
+      </div>
 
-        <div 
-          className={styles.rightColumn}
-          onMouseEnter={stopAutoPlay}
-          onMouseLeave={startAutoPlay}
-        >
-          <div className={styles.carouselViewport}>
-            <div 
-              className={styles.carouselTrack}
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-              onTransitionEnd={handleTransitionEnd}
-              style={{
-                transform: `translateX(-${currentIndex * stepSizePx}px)`,
-                transition: isTransitioning ? 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)' : 'none',
-              }}
-            >
-              {extendedJourney.map((card, idx) => (
-                <div key={`${card.id}-${idx}`} className={styles.cardSlide}>
-                  <div className={styles.card}>
-                    <div className={styles.cardNumber}>{card.number}</div>
-                    
-                    <div className={styles.iconCircle}>
-                      {card.icon}
+      <div className={styles.container}>
+        <h2 id="learning-model-heading" className={styles.sectionHeading}>
+          Learn Differently. Build Skills That Last.
+        </h2>
+
+        <div className={styles.layoutGrid}>
+          {/* Left Column: Two Interactive Feature Cards */}
+          <div className={styles.cardsColumn} role="tablist" aria-label="Learning model features">
+            {FEATURES.map((feature) => {
+              const isActive = activeTab === feature.id;
+              const IconComponent = feature.icon;
+
+              return (
+                <div
+                  key={feature.id}
+                  role="tab"
+                  tabIndex={0}
+                  aria-selected={isActive}
+                  className={`${styles.featureCard} ${
+                    isActive ? styles.featureCardActive : styles.featureCardInactive
+                  }`}
+                  onClick={() => setActiveTab(feature.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveTab(feature.id);
+                    }
+                  }}
+                >
+                  <div className={styles.cardHeader}>
+                    <span
+                      className={`${styles.iconCircle} ${
+                        isActive ? styles.iconCircleActive : styles.iconCircleInactive
+                      }`}
+                    >
+                      <IconComponent size={16} strokeWidth={2.2} />
+                    </span>
+                    <h3 className={styles.cardHeading}>{feature.title}</h3>
+                  </div>
+
+                  <p className={styles.cardDescription}>{feature.description}</p>
+
+                  {isActive && (
+                    <a
+                      href={feature.href}
+                      className={styles.cardCta}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {feature.ctaLabel}
+                    </a>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Right Column: Fixed-Height Interactive Showcase Container */}
+          <div className={styles.showcaseColumn}>
+            <div className={styles.showcaseContainer} role="tabpanel">
+              {/* STATE 1: Interactive Course Showcase */}
+              <div
+                className={`${styles.statePanel} ${
+                  activeTab === 'learning' ? styles.stateActive : styles.stateHidden
+                }`}
+                aria-hidden={activeTab !== 'learning'}
+              >
+                <div className={styles.courseMockup}>
+                  <div className={styles.mockupTopBar}>
+                    <div className={styles.courseMeta}>
+                      <span className={styles.courseTitle}>Introduction to Python Programming</span>
+                      <span className={styles.lessonBadge}>Lesson 2 of 6</span>
                     </div>
-                    
-                    <h3 className={styles.cardTitle}>{card.title}</h3>
-                    <p className={styles.cardDescription}>{card.description}</p>
+                    <div className={styles.progressBarWrap} aria-hidden="true">
+                      <div className={styles.progressBarFill} style={{ width: '42%' }} />
+                    </div>
+                  </div>
+
+                  <div className={styles.mockupBody}>
+                    <div className={styles.lessonHeadingRow}>
+                      <h4 className={styles.lessonHeading}>Build a Function to Filter Scores</h4>
+                      <span className={styles.challengePill}>Interactive Exercise</span>
+                    </div>
+
+                    <div className={styles.editorGrid}>
+                      <div className={styles.codePane}>
+                        <div className={styles.paneHeader}>
+                          <span>script.py</span>
+                          <span className={styles.runChip}>
+                            <Play size={10} fill="currentColor" />
+                            Run
+                          </span>
+                        </div>
+                        <pre className={styles.codeBlock}>
+                          <code>
+                            <span className={styles.kw}>def</span>{' '}
+                            <span className={styles.fn}>filter_scores</span>(scores):{'\n'}
+                            {'  '}
+                            <span className={styles.kw}>return</span> [s{' '}
+                            <span className={styles.kw}>for</span> s{' '}
+                            <span className={styles.kw}>in</span> scores{' '}
+                            <span className={styles.kw}>if</span> s &gt;= 80]{'\n\n'}
+                            scores = [72, 85, 91, 64, 88]{'\n'}
+                            <span className={styles.fn}>print</span>(filter_scores(scores))
+                          </code>
+                        </pre>
+                      </div>
+
+                      <div className={styles.outputPane}>
+                        <div className={styles.paneHeader}>
+                          <span>Output</span>
+                        </div>
+                        <div className={styles.outputContent}>
+                          <div className={styles.outputResult}>[85, 91, 88]</div>
+                          <div className={styles.outputPass}>
+                            <CheckCircle2 size={13} />
+                            <span>All test cases passed</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className={styles.mockupFooter}>
+                    <span className={styles.footerBrand}>LearnDepth Interactive Lab</span>
+                    <div className={styles.lessonNav}>
+                      <span className={styles.navPill}>
+                        <ChevronLeft size={12} /> Prev
+                      </span>
+                      <span className={styles.navPillActive}>
+                        Next <ChevronRight size={12} />
+                      </span>
+                    </div>
                   </div>
                 </div>
-              ))}
+              </div>
+
+              {/* STATE 2: Vertical Certificate Showcase */}
+              <div
+                className={`${styles.statePanel} ${
+                  activeTab === 'certifications' ? styles.stateActive : styles.stateHidden
+                }`}
+                aria-hidden={activeTab !== 'certifications'}
+                onMouseEnter={() => setIsCertPaused(true)}
+                onMouseLeave={() => setIsCertPaused(false)}
+              >
+                <div className={styles.certStage}>
+                  {SAMPLE_CERTIFICATES.map((cert, index) => {
+                    const slot = getRelativeSlot(index);
+                    let slotClass = styles.certSlotHidden;
+                    if (slot === -1) slotClass = styles.certSlotTop;
+                    else if (slot === 0) slotClass = styles.certSlotCenter;
+                    else if (slot === 1) slotClass = styles.certSlotBottom;
+
+                    return (
+                      <div key={cert.id} className={`${styles.certSlot} ${slotClass}`}>
+                        <CertificateCard certificate={cert} />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );

@@ -1,258 +1,408 @@
-.sectionWrapper {
-  background-color: #ffffff;
-  padding: 80px 0;
-  font-family: var(--font-main, 'Inter', sans-serif);
-  overflow: hidden;
+.section {
   width: 100%;
+  background-color: #FFFFFF;
+  padding: 84px 24px;
+  color: #0F172A;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 56px 18px;
+  }
 }
 
 .container {
-  max-width: 1350px;
+  max-width: 1120px;
   margin: 0 auto;
-  position: relative;
-  padding: 0 60px; /* Space for arrows */
 }
 
-.sectionIntro {
+/* =========================================================
+   Section Heading
+   ========================================================= */
+.header {
   text-align: center;
-  font-size: 16px;
-  color: #6b7280;
-  margin-bottom: 40px;
-  font-weight: 500;
+  max-width: 680px;
+  margin: 0 auto 48px;
 }
 
-/* CAROUSEL */
-.carouselContainer {
-  position: relative;
-  width: 100%;
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #16A34A;
+  margin-bottom: 12px;
 }
 
-.carouselViewport {
-  width: 100%;
-  overflow: hidden;
-  padding: 10px 0; /* Add slight padding so shadows aren't clipped */
+.heading {
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #0F172A;
 }
 
-.carouselTrack {
-  display: flex;
-  gap: 24px;
-  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-  will-change: transform;
+/* =========================================================
+   Four Horizontal Statistics
+   ========================================================= */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 20px;
+  max-width: 960px;
+  margin: 0 auto 52px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.cardSlide {
-  flex-shrink: 0;
-  /* width is controlled via inline style dynamically */
+.statsVisible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* CARD DESIGN */
-.testimonialCard {
-  background-color: #ffffff;
-  border-radius: 16px;
-  border: 1px solid #f1f3f5;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-  padding: 28px 24px;
-  height: 560px; /* fixed height as requested */
+@media (min-width: 900px) {
+  .statsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.statItem {
   display: flex;
   flex-direction: column;
-  transition: box-shadow 0.3s ease;
-}
-
-.testimonialCard:hover {
-  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
-}
-
-.cardHeader {
-  display: flex;
   align-items: center;
-  margin-bottom: 20px;
+  gap: 6px;
 }
 
-.avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background-color: #e8f5e9;
-  color: #16a34a;
+.statValue {
+  font-size: clamp(32px, 3.4vw, 44px);
   font-weight: 700;
-  font-size: 17px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #16A34A;
 }
 
-.avatar img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.headerText {
-  margin-left: 14px;
-  flex-grow: 1;
-}
-
-.learnerName {
-  font-size: 16px;
-  font-weight: 700;
-  color: #111111;
-  margin-bottom: 2px;
-}
-
-.learnerRole {
-  font-size: 13px;
-  color: #6b7280;
-}
-
-.linkedinIcon {
-  color: #0a66c2;
-  flex-shrink: 0;
-}
-
-.category {
-  font-size: 11px;
-  font-weight: 700;
-  color: #16a34a;
+.statLabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  color: #475569;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statsGrid {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
+   Main Testimonial Panel (48% Left | 52% Right)
+   ========================================================= */
+.panelWrapper {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.testimonialPanel {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (min-width: 900px) {
+  .testimonialPanel {
+    flex-direction: row;
+    align-items: stretch;
+    padding: 36px;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 575px) {
+  .testimonialPanel {
+    padding: 20px;
+    gap: 22px;
+  }
+}
+
+.panelLeft {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .panelLeft {
+    width: 48%;
+    padding: 8px 0;
+  }
+}
+
+.quoteHeadline {
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #0F172A;
   margin-bottom: 16px;
 }
 
-/* SCROLLABLE POST CONTENT */
-.postContent {
-  flex-grow: 1;
-  overflow-y: auto;
+.quoteBody {
   font-size: 15px;
   line-height: 1.65;
-  color: #374151;
-  padding-right: 12px; /* space for scrollbar */
-  white-space: pre-line;
+  color: #475569;
+  margin: 0;
 }
 
-/* Custom Scrollbar for the card content */
-.postContent::-webkit-scrollbar {
-  width: 6px;
-}
-.postContent::-webkit-scrollbar-track {
-  background: #f9fafb;
-  border-radius: 4px;
-}
-.postContent::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 4px;
-}
-.postContent::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
-}
-
-.tagsContainer {
-  margin-top: 20px;
+.panelFooter {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 8px; /* space at the bottom of scroll */
+  flex-direction: column;
+  gap: 16px;
 }
 
-.tagPill {
-  background-color: #f3f4f6;
-  color: #4b5563;
-  padding: 4px 12px;
-  border-radius: 16px;
-  font-size: 12px;
-  font-weight: 500;
+.studentMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-/* NAVIGATION ARROWS */
-.navButton {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+.studentName {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: 0.02em;
+}
+
+.studentRole {
+  font-size: 13.5px;
+  color: #64748B;
+}
+
+.dots {
   display: flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: #111111;
-  transition: all 0.2s ease;
-  z-index: 10;
-}
-
-.navButton:hover {
-  background-color: #f9fafb;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-}
-
-.navButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-.prevButton {
-  left: 0;
-}
-
-.nextButton {
-  right: 0;
-}
-
-/* PAGINATION DOTS */
-.dotsContainer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-top: 30px;
+  gap: 6px;
 }
 
 .dot {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  background-color: #d1d5db;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 0;
+  border-radius: 999px;
+  background-color: #CBD5E1;
+  transition: width 0.2s ease, background-color 0.2s ease;
 }
 
 .dotActive {
-  background-color: #16a34a;
-  transform: scale(1.2);
+  width: 22px;
+  background-color: #16A34A;
 }
 
-/* RESPONSIVE */
-@media (max-width: 1024px) {
-  .testimonialCard {
-    height: 540px;
+/* Right Side (52%): Solid Black Image Area (#080808) */
+.panelRight {
+  width: 100%;
+  display: flex;
+}
+
+@media (min-width: 900px) {
+  .panelRight {
+    width: 52%;
   }
 }
 
-@media (max-width: 768px) {
-  .container {
-    padding: 0 20px;
+.mediaBox {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  background-color: #080808;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+@media (min-width: 900px) {
+  .mediaBox {
+    min-height: 340px;
   }
-  
-  .testimonialCard {
-    height: 520px;
+}
+
+.studentPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  opacity: 0.96;
+}
+
+.mediaOverlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 28px;
+  background: linear-gradient(to top, rgba(8, 8, 8, 0.92) 0%, rgba(8, 8, 8, 0.4) 65%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.storyLabel {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #86EFAC;
+  margin-bottom: 6px;
+}
+
+.overlayName {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.overlayRole {
+  font-size: 14px;
+  color: #CBD5E1;
+  font-weight: 400;
+}
+
+/* Prev / Next Buttons */
+.navArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.navArrow:hover {
+  background-color: #16A34A;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.navPrev {
+  left: -18px;
+}
+
+.navNext {
+  right: -18px;
+}
+
+@media (max-width: 1180px) {
+  .navPrev {
+    left: 10px;
   }
-  
-  /* On mobile, move arrows outside the main flow or overlay them subtly */
-  .prevButton {
-    left: -10px;
-    width: 40px;
-    height: 40px;
+  .navNext {
+    right: 10px;
   }
-  .nextButton {
-    right: -10px;
-    width: 40px;
-    height: 40px;
+}
+
+/* =========================================================
+   Bottom Promotional CTA Banner
+   ========================================================= */
+.ctaBanner {
+  background-color: #ECFDF5;
+  border: 1px solid #BBF7D0;
+  border-radius: 16px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .ctaBanner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 575px) {
+  .ctaBanner {
+    padding: 26px 20px;
+  }
+}
+
+.ctaContent {
+  max-width: 680px;
+}
+
+.ctaEyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #15803D;
+  margin-bottom: 8px;
+}
+
+.ctaHeading {
+  font-size: clamp(20px, 2.3vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #052E16;
+  margin-bottom: 10px;
+}
+
+.ctaDescription {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #166534;
+  margin: 0;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 8px;
+  background-color: #16A34A;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ctaButton:hover {
+  background-color: #15803D;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 899px) {
+  .ctaButton {
+    width: 100%;
   }
 }

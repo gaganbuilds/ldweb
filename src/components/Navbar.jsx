@@ -1,11 +1,16 @@
-import { useState, useEffect } from 'react';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { navigation } from '../data/navigation';
+import CatalogMegaMenu from './CatalogMegaMenu';
+import MobileCatalogMenu from './MobileCatalogMenu';
 import styles from './Navbar.module.css';
 
-export default function Navbar() {
+export default function Navbar({ variant = 'default' }) {
+  const isHome = variant === 'home';
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isCatalogOpen, setIsCatalogOpen] = useState(false);
   const [openDropdownIndex, setOpenDropdownIndex] = useState(null);
+  const headerRef = useRef(null);
 
   // Body scroll lock
   useEffect(() => {
@@ -19,15 +24,25 @@ export default function Navbar() {
     };
   }, [isMobileMenuOpen]);
 
-  // Close on Escape
+  // Close on Escape and outside click
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === 'Escape') {
         setIsMobileMenuOpen(false);
+        setIsCatalogOpen(false);
+      }
+    };
+    const handleClickOutside = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setIsCatalogOpen(false);
       }
     };
     document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
   const toggleDropdown = (index) => {
@@ -35,11 +50,18 @@ export default function Navbar() {
   };
 
   return (
-    <header className={styles.navbarContainer}>
-      <nav className={styles.navbar}>
+    <header
+      ref={headerRef}
+      className={`${styles.navbarContainer} ${isHome ? styles.homeNavbarContainer : ''}`}
+    >
+      <nav className={`${styles.navbar} ${isHome ? styles.homeNavbar : ''}`}>
         <div className={styles.logo}>
-          <a href="/">
-            <span className={styles.logoText}>Learn Depth<span className={styles.tm}>™</span></span>
+          <a href="/" className={isHome ? styles.homeLogoLink : undefined}>
+            <img
+              src="/images/logold.png"
+              alt="LearnDepth Academy"
+              className={styles.logoImg}
+            />
           </a>
         </div>
 
@@ -50,6 +72,26 @@ export default function Navbar() {
               const isActive = typeof window !== 'undefined' && window.location.pathname.startsWith(nav.href) && nav.href !== '/';
               const isExactActive = typeof window !== 'undefined' && window.location.pathname === nav.href;
               const activeClass = (isActive || isExactActive) ? styles.activeLink : '';
+
+              if (nav.type === 'catalog') {
+                return (
+                  <li key={index} className={styles.navItem}>
+                    <button
+                      type="button"
+                      className={`${styles.navButton} ${isCatalogOpen ? styles.catalogActiveBtn : ''}`}
+                      onClick={() => setIsCatalogOpen((prev) => !prev)}
+                      aria-expanded={isCatalogOpen}
+                      aria-haspopup="dialog"
+                    >
+                      {nav.label}
+                      <ChevronDown
+                        className={`${styles.chevron} ${isCatalogOpen ? styles.chevronOpen : ''}`}
+                        size={16}
+                      />
+                    </button>
+                  </li>
+                );
+              }
 
               if (nav.items) {
                 return (
@@ -93,7 +135,10 @@ export default function Navbar() {
         </div>
 
         <div className={styles.navActions}>
-          <a href="/programs" className={styles.primaryCta}>Explore Programs</a>
+          <a href="/programs" className={`${styles.primaryCta} ${isHome ? styles.homePrimaryCta : ''}`}>
+            <span>Explore Programs</span>
+            {isHome && <ArrowUpRight size={15} strokeWidth={2.2} />}
+          </a>
           
           <button 
             className={styles.mobileMenuBtn}
@@ -106,13 +151,22 @@ export default function Navbar() {
         </div>
       </nav>
 
+      <CatalogMegaMenu
+        isOpen={isCatalogOpen}
+        onClose={() => setIsCatalogOpen(false)}
+      />
+
       {/* Mobile Menu */}
       <div className={`${styles.mobileMenuOverlay} ${isMobileMenuOpen ? styles.mobileMenuOpen : ''}`} onClick={(e) => {
         if (e.target === e.currentTarget) setIsMobileMenuOpen(false);
       }}>
-        <div className={styles.mobileMenuPanel}>
+        <div className={`${styles.mobileMenuPanel} ${isHome ? styles.homeMobileMenuPanel : ''}`}>
           <div className={styles.mobileNavHeader}>
-            <span className={styles.logoText}>Learn Depth<span className={styles.tm}>™</span></span>
+            <img
+              src="/images/logold.png"
+              alt="LearnDepth Academy"
+              className={styles.mobileLogoImg}
+            />
             <button className={styles.mobileCloseBtn} onClick={() => setIsMobileMenuOpen(false)}>
               <X size={24} />
             </button>
@@ -123,6 +177,28 @@ export default function Navbar() {
               const isActive = typeof window !== 'undefined' && window.location.pathname.startsWith(nav.href) && nav.href !== '/';
               const isExactActive = typeof window !== 'undefined' && window.location.pathname === nav.href;
               const activeClass = (isActive || isExactActive) ? styles.activeMobileLink : '';
+
+              if (nav.type === 'catalog') {
+                return (
+                  <li key={index} className={styles.mobileNavItem}>
+                    <button
+                      type="button"
+                      className={`${styles.mobileNavButton} ${openDropdownIndex === index ? styles.activeMobileLink : ''}`}
+                      onClick={() => toggleDropdown(index)}
+                      aria-expanded={openDropdownIndex === index}
+                    >
+                      {nav.label}
+                      <ChevronDown
+                        className={`${styles.mobileChevron} ${openDropdownIndex === index ? styles.rotateChevron : ''}`}
+                        size={20}
+                      />
+                    </button>
+                    {openDropdownIndex === index && (
+                      <MobileCatalogMenu onCloseDrawer={() => setIsMobileMenuOpen(false)} />
+                    )}
+                  </li>
+                );
+              }
 
               if (nav.items) {
                 return (

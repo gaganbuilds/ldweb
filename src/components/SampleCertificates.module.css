@@ -1,0 +1,127 @@
+.certificatePaper {
+  width: 100%;
+  background: #FFFFFF;
+  color: #0F172A;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+
+.innerBorder {
+  border: 1.5px solid #E2E8F0;
+  border-radius: 5px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.orgName {
+  font-size: 11px;
+  font-weight: 700;
+  color: #061B2D;
+  letter-spacing: 0.02em;
+}
+
+.accentTag {
+  font-size: 8px;
+  font-weight: 700;
+  color: #FFFFFF;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+}
+
+.centerBlock {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.certHeading {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #64748B;
+  margin: 0;
+}
+
+.presentedTo {
+  font-size: 9px;
+  color: #64748B;
+  margin: 0;
+}
+
+.studentName {
+  font-size: 16px;
+  font-weight: 700;
+  color: #061B2D;
+  margin: 2px 0;
+  border-bottom: 1px solid #CBD5E1;
+  padding: 0 14px 2px;
+}
+
+.programName {
+  font-size: 12px;
+  font-weight: 700;
+  color: #15803D;
+  margin: 2px 0 0;
+}
+
+.statement {
+  font-size: 8.5px;
+  line-height: 1.4;
+  color: #475569;
+  max-width: 92%;
+  margin: 0;
+}
+
+.bottomRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.metaGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metaLabel {
+  font-size: 8px;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.signatureBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.signatureLine {
+  width: 64px;
+  height: 1px;
+  background-color: #94A3B8;
+}
+
+.signatureLabel {
+  font-size: 8px;
+  font-weight: 600;
+  color: #334155;
+}

@@ -3,82 +3,66 @@ import styles from './PartnerInstitutes.module.css';
 import AccreditationCard from './AccreditationCard';
 
 // Automatically import all logos from the assets folder at build time
-const logoModules = import.meta.glob('../assets/companies-logos/*.{png,jpg,jpeg,svg,webp}', { 
-  eager: true, 
-  import: 'default' 
+const logoModules = import.meta.glob('../assets/companies-logos/*.{png,jpg,jpeg,svg,webp}', {
+  eager: true,
+  import: 'default'
 });
 
 export default function PartnerInstitutes() {
   const partnerLogos = useMemo(() => {
     return Object.entries(logoModules).map(([path, src]) => {
-      // Extract a clean name from the filename for the alt text
       const filename = path.split('/').pop();
-      const name = filename.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
+      const name = filename.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
       return {
         id: filename,
-        name: name,
-        src: src
+        name,
+        src
       };
     });
   }, []);
 
   if (!partnerLogos || partnerLogos.length === 0) {
-    return null; // Don't render if no logos are found
+    return null;
   }
 
-  // We render the array twice in the DOM to create a seamless infinite scroll loop
-  // The CSS animation translates exactly -50% to hide the first set and seamlessly start the second
   return (
-    <section className={styles.partnerSection}>
-      <div className={styles.layoutGrid}>
-        <div className={styles.leftColumn}>
-          <div className={styles.headerArea}>
-            <h2 className={styles.heading}>
-              Programs and Opportunities in collaboration with{' '}
-              <span className={styles.highlightWrapper}>
-                <span className={styles.highlight}>Industry Partners</span>
-                <div className={styles.underline}></div>
-              </span>
+    <section className={styles.partnerSection} aria-labelledby="industry-leaders-heading">
+      <div className={styles.container}>
+        <div className={styles.layoutGrid}>
+          {/* Left Column (26%): Industry Opportunities */}
+          <div className={styles.leftColumn}>
+            <p className={styles.eyebrow}>INDUSTRY CONNECTIONS</p>
+            <h2 id="industry-leaders-heading" className={styles.heading}>
+              Opportunities with Industry Leaders
             </h2>
-            <p className={styles.subtitle}>
-              Accelerating careers through exclusive pathways with top global organizations
+            <p className={styles.description}>
+              Connect your learning with the real world. Explore opportunities to develop industry-relevant skills, work on practical projects and build experience aligned with the expectations of leading organizations.
             </p>
+            <a href="/careers" className={styles.ctaButton}>
+              Explore Opportunities &rarr;
+            </a>
           </div>
 
-          <div className={styles.sliderContainer} aria-hidden="true">
-            <div className={styles.sliderTrack}>
-              {/* First Group */}
-              <div className={styles.logoGroup}>
-                {partnerLogos.map((logo) => (
-                  <div key={`group1-${logo.id}`} className={styles.logoItem}>
-                    <img 
-                      src={logo.src} 
-                      alt={logo.name} 
-                      className={styles.logoImage}
-                      loading="lazy" 
-                    />
-                  </div>
-                ))}
-              </div>
-              {/* Duplicated Group for Infinite Loop */}
-              <div className={styles.logoGroup}>
-                {partnerLogos.map((logo) => (
-                  <div key={`group2-${logo.id}`} className={styles.logoItem}>
-                    <img 
-                      src={logo.src} 
-                      alt={logo.name} 
-                      className={styles.logoImage} 
-                      loading="lazy" 
-                    />
-                  </div>
-                ))}
-              </div>
+          {/* Middle Column (48%): Company Logo Grid */}
+          <div className={styles.middleColumn} aria-label="Industry partner logos">
+            <div className={styles.logoGrid}>
+              {partnerLogos.map((logo) => (
+                <div key={logo.id} className={styles.logoItem}>
+                  <img
+                    src={logo.src}
+                    alt={logo.name}
+                    className={styles.logoImage}
+                    loading="lazy"
+                  />
+                </div>
+              ))}
             </div>
           </div>
-        </div>
 
-        <div className={styles.rightColumn}>
-          <AccreditationCard logos={partnerLogos} />
+          {/* Right Column (26%): Recognized & Certified */}
+          <div className={styles.rightColumn}>
+            <AccreditationCard />
+          </div>
         </div>
       </div>
     </section>

@@ -1,0 +1,207 @@
+.section {
+  width: 100%;
+  background-color: #061322;
+  padding: 76px 24px;
+  color: #FFFFFF;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 56px 18px;
+  }
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Header Row */
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+@media (min-width: 768px) {
+  .headerRow {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.heading {
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.headingDot {
+  color: #D5EE69;
+}
+
+.exploreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.exploreBtn:hover {
+  border-color: #D5EE69;
+  background-color: rgba(213, 238, 105, 0.1);
+}
+
+/* =========================================================
+   2 x 2 Career Path Cards Grid
+   ========================================================= */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+.card {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  background-color: #0B192B;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+  padding: 24px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.card:hover {
+  border-color: rgba(213, 238, 105, 0.45);
+  background-color: #0E2036;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 575px) {
+  .card {
+    padding: 20px 18px;
+    gap: 14px;
+  }
+}
+
+.roadmapCol {
+  width: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roadmapSvg {
+  width: 60px;
+  height: 124px;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.card:hover .roadmapSvg {
+  transform: scale(1.03);
+}
+
+.contentCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.roleLabel {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-bottom: 6px;
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.cardDesc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #94A3B8;
+  margin: 0 0 14px;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #CBD5E1;
+  font-weight: 500;
+}
+
+.openPathRow {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.openPathText {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.openArrowCircle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: #061322;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover .openArrowCircle {
+  background-color: #D5EE69;
+  transform: translateX(2px);
+}

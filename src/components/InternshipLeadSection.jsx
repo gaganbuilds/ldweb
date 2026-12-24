@@ -42,9 +42,6 @@ export default function InternshipLeadSection() {
           </svg>
           
           <div className={styles.formCard}>
-            <h3 className={styles.formHeading}>Start Your Internship Journey With LearnDepth</h3>
-            <p className={styles.formSubheading}>Build real-world skills, work on practical projects, learn from mentors, and gain industry-focused experience through LearnDepth internship programs.</p>
-            <p className={styles.formContextText}>Interested in gaining real-world industry experience? Apply for a LearnDepth internship and take the next step toward becoming career-ready.</p>
             <InternshipLeadForm />
           </div>
         </div>

@@ -3,18 +3,24 @@ import SEOHead from '../components/SEOHead';
 import { buildWebSiteSchema, buildOrganizationSchema } from '../utils/schemaBuilders';
 import TopAnnouncementBar from '../components/TopAnnouncementBar';
 import Hero from '../components/Hero';
-import PythonBootcampPromoSection from '../components/PythonBootcampPromoSection';
+import heroStyles from '../components/Hero.module.css';
 import InternshipLeadSection from '../components/InternshipLeadSection';
 import PartnerInstitutes from '../components/PartnerInstitutes';
-import CareerJourneySection from '../components/CareerJourneySection';
-import HiringStatisticsSection from '../components/HiringStatisticsSection';
-import IndustryCoursesSection from '../components/IndustryCoursesSection';
+import CorporateAISection from '../components/CorporateAISection';
+import FreeLearningPaths from '../components/FreeLearningPaths';
+import UpcomingBatches from '../components/UpcomingBatches';
+import AITutorBanner from '../components/AITutorBanner';
+import LearningPathSelector from '../components/LearningPathSelector';
+import MeetMentors from '../components/MeetMentors';
+import InternshipDomainsSection from '../components/InternshipDomainsSection';
 import AIWorkshopCTA from '../components/AIWorkshopCTA';
 import LearnerJourney from '../components/LearnerJourney';
-import InternshipCTA from '../components/InternshipCTA';
 import LearnerTestimonials from '../components/LearnerTestimonials';
+import MediaSpotlight from '../components/MediaSpotlight';
+import CommunityTestimonials from '../components/CommunityTestimonials';
 import BlogSlider from '../components/BlogSlider';
 import CareerGuidanceSection from '../components/CareerGuidanceSection';
+import CareerLearningPaths from '../components/CareerLearningPaths';
 import CareerCTASection from '../components/CareerCTASection';
 import FAQSection from '../components/FAQSection';
 import Footer from '../components/Footer';
@@ -28,24 +34,32 @@ export default function Home() {
         canonicalUrl="https://www.learndepthacademy.com"
         schema={[buildWebSiteSchema(), buildOrganizationSchema()]}
       />
-      <Navbar />
       <TopAnnouncementBar />
-      <main>
+      <div className={heroStyles.emeraldHeroWrapper}>
+        <div className={heroStyles.gridOverlay} aria-hidden="true" />
+        <Navbar variant="home" />
         <Hero />
-        <PythonBootcampPromoSection />
+      </div>
+      <main>
         <InternshipLeadSection />
+        <FreeLearningPaths />
+        <UpcomingBatches />
         <PartnerInstitutes />
-        <CareerJourneySection />
-        <LearnerJourney />
-        <IndustryCoursesSection />
-        <HiringStatisticsSection />
-        <AIWorkshopCTA />
-        <InternshipCTA />
         <LearnerTestimonials />
-        <BlogSlider />
+        <AITutorBanner />
+        <LearningPathSelector />
+        <CorporateAISection />
+        <LearnerJourney />
+        <InternshipDomainsSection />
+        <CareerLearningPaths />
+        <MeetMentors />
+        <CommunityTestimonials />
+        <MediaSpotlight />
         <FAQSection page="home" />
         <CareerGuidanceSection />
         <CareerCTASection />
+        <AIWorkshopCTA />
+        <BlogSlider />
       </main>
       <Footer />
     </>

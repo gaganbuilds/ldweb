@@ -1,0 +1,254 @@
+.bannerSection {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(120deg, #005B42 0%, #006B4F 58%, #007858 100%);
+  color: #FFFFFF;
+  padding: 40px 24px;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .bannerSection {
+    padding: 36px 18px;
+  }
+}
+
+/* Right-Side Decorative Network Artwork */
+.networkArtwork {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 380px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+@media (max-width: 1100px) {
+  .networkArtwork {
+    width: 260px;
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 767px) {
+  .networkArtwork {
+    display: none;
+  }
+}
+
+.pulseNode {
+  animation: nodePulse 3.6s ease-in-out infinite;
+}
+
+.pulseNodeDelay {
+  animation: nodePulse 4.2s ease-in-out 1.2s infinite;
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Main Container */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    flex-direction: row;
+    align-items: center;
+    gap: 36px;
+  }
+}
+
+/* =========================================================
+   Left Side — Compact AI Tutor Chat Visual (18-22%)
+   ========================================================= */
+.visualCol {
+  width: 100%;
+  max-width: 240px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .visualCol {
+    width: 21%;
+    min-width: 210px;
+  }
+}
+
+.tutorCard {
+  background: #FFFFFF;
+  color: #052E16;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 14px 30px rgba(0, 32, 20, 0.28), 3px 3px 0 rgba(213, 238, 105, 0.35);
+  transform: rotate(-2deg);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tutorCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 7px;
+}
+
+.tutorBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #006B4F;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16A34A;
+}
+
+.chatStack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.userBubble {
+  align-self: flex-end;
+  background: #ECFDF5;
+  color: #065F46;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 7px 7px 2px 7px;
+  line-height: 1.3;
+}
+
+.aiBubble {
+  align-self: flex-start;
+  background: #005B42;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  line-height: 1.35;
+  padding: 6px 8px;
+  border-radius: 7px 7px 7px 2px;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.aiBubbleIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #D5EE69;
+}
+
+.tutorFooterBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.footerTag {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #334155;
+}
+
+.footerTagLime {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #D5EE69;
+  color: #003D29;
+}
+
+/* =========================================================
+   Main Content & CTA (55-60%)
+   ========================================================= */
+.contentCol {
+  width: 100%;
+  max-width: 640px;
+}
+
+@media (min-width: 768px) {
+  .contentCol {
+    width: 58%;
+  }
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #D5EE69;
+  margin-bottom: 6px;
+}
+
+.heading {
+  font-size: clamp(21px, 2.3vw, 27px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.description {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #E1F0E8;
+  margin-bottom: 18px;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 6px;
+  background-color: #D5EE69;
+  color: #003D29;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ctaButton:hover {
+  background-color: #e4f693;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulseNode,
+  .pulseNodeDelay {
+    animation: none;
+  }
+}

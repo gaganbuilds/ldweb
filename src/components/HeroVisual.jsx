@@ -1,24 +1,32 @@
 import styles from './Hero.module.css';
-import FloatingStat from './FloatingStat';
-// Using a placeholder image path. We will replace this with a generated asset or high quality stock.
-import studentImage from '../assets/student.png'; 
+import studentImage from '../assets/hero-student.png';
 
 export default function HeroVisual() {
   return (
     <div className={styles.visualContainer}>
-      {/* Decorative dot pattern */}
-      <div className={styles.dotPattern}></div>
-      
-      <FloatingStat />
-      
+      {/* Upper-middle light floating pill */}
+      <div className={`${styles.floatingPill} ${styles.pillTop}`}>
+        <span className={styles.pillDotLight} aria-hidden="true" />
+        <span>Live Mentorship &amp; Projects</span>
+      </div>
+
+      {/* Lower-right yellow/lime floating pill */}
+      <div className={`${styles.floatingPill} ${styles.pillBottom}`}>
+        <span className={styles.pillDotDark} aria-hidden="true" />
+        <span>Industry Internships</span>
+      </div>
+
       <div className={styles.imageWrapper}>
-        <img 
-          src={studentImage} 
-          alt="LearnDepth Student" 
+        <img
+          src={studentImage}
+          alt="LearnDepth Academy Student"
           className={styles.studentImage}
-          fetchpriority="high"
+          fetchPriority="high"
         />
       </div>
+
+      {/* Subtle yellow horizontal accent beneath the student */}
+      <div className={styles.studentBaseline} aria-hidden="true" />
     </div>
   );
 }

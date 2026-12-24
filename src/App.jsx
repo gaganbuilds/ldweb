@@ -13,6 +13,7 @@ import DataSciencePage from './pages/DataSciencePage';
 import HireFromUs from './pages/HireFromUs';
 import CertificateVerification from './pages/CertificateVerification';
 import PythonBootcampPage from './pages/PythonBootcampPage';
+import Universities from './pages/Universities';
 
 // Admin imports
 import { AuthProvider } from './admin/context/AuthContext';
@@ -55,6 +56,7 @@ import ApplicationList from './admin/pages/careers/ApplicationList';
 import ApplicationDetail from './admin/pages/careers/ApplicationDetail';
 import BottomContactBar from './components/BottomContactBar';
 import GoogleReviewsTab from './components/GoogleReviewsTab';
+import ApplyInternshipsTab from './components/ApplyInternshipsTab';
 import MLInternshipPopup from './components/MLInternshipPopup';
 
 function App() {
@@ -78,6 +80,7 @@ function App() {
           <Route path="/hire-from-us" element={<HireFromUs />} />
           <Route path="/verify-certificate" element={<CertificateVerification />} />
           <Route path="/python-bootcamp" element={<PythonBootcampPage />} />
+          <Route path="/universities" element={<Universities />} />
           
           {/* Admin Routes */}
           <Route path="/admin/login" element={<AdminLogin />} />
@@ -143,6 +146,7 @@ function App() {
         <MLInternshipPopup />
         <BottomContactBar />
         <GoogleReviewsTab />
+        <ApplyInternshipsTab />
       </BrowserRouter>
     </AuthProvider>
   );

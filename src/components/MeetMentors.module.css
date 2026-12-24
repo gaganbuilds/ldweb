@@ -1,0 +1,226 @@
+.section {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(circle at 78% 45%, #007451 0%, #006747 52%, #00583C 100%);
+  padding: 56px 24px;
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 44px 18px;
+  }
+}
+
+/* Same 64px square grid & lime-tinted hairlines as Hero section */
+.geometricGrid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(213, 238, 105, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(213, 238, 105, 0.075) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 85% at 55% 48%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0.25) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 55% 48%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   Compact Centered Header
+   ========================================================= */
+.header {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 32px;
+}
+
+.heading {
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #E1F0E8;
+  margin: 0;
+}
+
+/* =========================================================
+   Two Compact Equal-Width Mentor Cards
+   ========================================================= */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 640px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 20px;
+  color: #0F172A;
+  box-shadow: 0 8px 24px rgba(0, 28, 18, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #D5EE69;
+  box-shadow: 0 12px 28px rgba(0, 28, 18, 0.24);
+}
+
+.cardTop {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatarWrapper {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #E2E8F0;
+  background-color: #F1F5F9;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatarPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ECFDF5;
+  color: #065F46;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.learnWith {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.mentorName {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.summary {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #475569;
+  margin: 0;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: #E2E8F0;
+}
+
+.expertiseList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.expertiseItem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #1E293B;
+}
+
+.expertiseIcon {
+  color: #16A34A;
+  flex-shrink: 0;
+}
+
+/* Compact Bottom CTA */
+.ctaRow {
+  display: flex;
+  justify-content: center;
+}
+
+.bottomCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.bottomCta:hover {
+  border-color: #D5EE69;
+  background-color: rgba(213, 238, 105, 0.14);
+  color: #D5EE69;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

@@ -1,46 +1,47 @@
 .faqSection {
   background-color: #fafafa;
-  padding: 80px 0;
+  padding: 48px 0;
   color: #111827;
   font-family: var(--font-main, 'Inter', sans-serif);
 }
 
 .container {
-  max-width: 1280px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 .header {
   text-align: center;
-  max-width: 800px;
-  margin: 0 auto 60px;
+  max-width: 680px;
+  margin: 0 auto 32px;
 }
 
 .heading {
-  font-size: clamp(32px, 4vw, 42px);
+  font-size: clamp(24px, 3vw, 32px);
   font-weight: 700;
   color: #111827;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   letter-spacing: -0.5px;
 }
 
 .subtitle {
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 14.5px;
+  line-height: 1.55;
   color: #4b5563;
 }
 
 .contentWrapper {
   display: flex;
   flex-direction: column;
-  gap: 60px;
+  gap: 32px;
 }
 
 @media (min-width: 1024px) {
   .contentWrapper {
     flex-direction: row;
     align-items: flex-start;
+    gap: 40px;
   }
 }
 
@@ -50,7 +51,7 @@
 
 @media (min-width: 1024px) {
   .leftCol {
-    max-width: 45%;
+    max-width: 38%;
     position: sticky;
     top: 100px;
   }
@@ -58,7 +59,7 @@
 
 .imageWrapper {
   width: 100%;
-  border-radius: 20px;
+  border-radius: 14px;
   overflow: hidden;
   background: #ffffff;
   display: flex;
@@ -69,7 +70,7 @@
 .illustration {
   width: 100%;
   height: auto;
-  max-width: 500px;
+  max-width: 340px;
   object-fit: contain;
 }
 
@@ -79,7 +80,7 @@
 
 @media (min-width: 1024px) {
   .rightCol {
-    max-width: 55%;
+    max-width: 62%;
   }
 }
 
@@ -104,7 +105,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 16px;
+  padding: 15px 12px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -119,20 +120,20 @@
 .questionWrapper {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
-  padding-right: 20px;
+  gap: 14px;
+  padding-right: 16px;
 }
 
 .faqNumber {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--text-accent, #16A34A);
   line-height: 1.4;
-  min-width: 28px;
+  min-width: 24px;
 }
 
 .faqQuestion {
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 600;
   color: #1f2937;
   line-height: 1.4;
