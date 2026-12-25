@@ -1,11 +1,12 @@
 import React from 'react';
 import SEOHead from '../components/SEOHead';
 import { buildOrganizationSchema } from '../utils/schemaBuilders';
-import Navbar from '../components/Navbar';
 import CareersHero from '../components/CareersHero';
+import CareersMissionSection from '../components/CareersMissionSection';
 import JobCategoriesSection from '../components/JobCategoriesSection';
 import JobListings from '../components/JobListings';
 import Footer from '../components/Footer';
+import styles from './Careers.module.css';
 
 export default function Careers() {
   return (
@@ -16,11 +17,19 @@ export default function Careers() {
         canonicalUrl="https://www.learndepthacademy.com/careers"
         schema={buildOrganizationSchema()}
       />
-      <Navbar />
       <main style={{ flexGrow: 1 }}>
         <CareersHero />
-        <JobCategoriesSection />
-        <JobListings />
+        <CareersMissionSection />
+        <section className={styles.jobsWorkspace} id="open-positions" aria-label="Explore jobs and opportunities">
+          <div className={styles.jobsContainer}>
+            <div className={styles.categoriesCol}>
+              <JobCategoriesSection layout="vertical" />
+            </div>
+            <div className={styles.listingsCol}>
+              <JobListings embedded />
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>

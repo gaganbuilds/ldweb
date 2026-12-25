@@ -1,0 +1,422 @@
+.section {
+  width: 100%;
+  background: #F8FAFC;
+  padding: 52px 0 64px;
+  color: #0F172A;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 36px 0 48px;
+  }
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 20px;
+  }
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .layoutGrid {
+    grid-template-columns: minmax(0, 68%) minmax(0, 32%);
+    gap: 36px;
+  }
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Course Description */
+.descriptionBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.blockTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.introSubheading {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 14px 0 8px;
+}
+
+.descriptionText {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #334155;
+  margin: 0;
+}
+
+.descriptionClamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.descriptionExpanded {
+  display: block;
+}
+
+.readMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #006747;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.readMoreBtn:hover {
+  color: #004D35;
+}
+
+/* Course Enrollment CTA Strip */
+.ctaStrip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 103, 71, 0.16);
+  border-radius: 10px;
+  padding: 18px 22px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+@media (min-width: 640px) {
+  .ctaStrip {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.ctaStripText {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.ctaStripBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 8px;
+  background: #D5EE69;
+  border: 1px solid #C5DF55;
+  color: #003D29;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ctaStripBtn:hover {
+  background: #e1f48b;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 639px) {
+  .ctaStripBtn {
+    width: 100%;
+  }
+}
+
+/* Learning Outcomes */
+.outcomesBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.outcomesHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.outcomesHeaderIcon {
+  color: #006747;
+  flex-shrink: 0;
+}
+
+.outcomesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.outcomeItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.checkIcon {
+  color: #006747;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.outcomeText {
+  flex: 1;
+}
+
+.outcomeVerb {
+  font-weight: 700;
+  color: #0F172A;
+}
+
+/* Prerequisites Card */
+.prereqCard {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 103, 71, 0.16);
+  border-radius: 10px;
+  padding: 18px 22px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+.prereqLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748B;
+  margin: 0 0 12px;
+}
+
+.prereqRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prereqIconCircle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #00583C;
+  color: #D5EE69;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.prereqText {
+  font-size: 14.5px;
+  color: #475569;
+  margin: 0;
+}
+
+/* Right Sidebar Cards */
+.sidebarCard {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 103, 71, 0.16);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+/* Tools You'll Learn */
+.toolsHeader {
+  margin-bottom: 16px;
+}
+
+.toolsTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0 0 6px;
+}
+
+.toolsSubtitle {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0;
+}
+
+.toolsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.toolItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.toolItem:hover {
+  border-color: rgba(0, 103, 71, 0.4);
+  background: #F0FDF4;
+  transform: translateY(-1px);
+}
+
+.toolLogoBox {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toolDevicon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.toolCustomSvg {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toolName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0F172A;
+  line-height: 1.25;
+}
+
+/* Corporate Training Card */
+.businessCard {
+  padding-top: 26px;
+}
+
+.businessRibbon {
+  position: absolute;
+  top: 0;
+  right: 18px;
+  background: #006747;
+  color: #D5EE69;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 0 0 6px 6px;
+}
+
+.businessHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.businessIcon {
+  color: #006747;
+  flex-shrink: 0;
+}
+
+.businessTitle {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.businessDesc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0 0 16px;
+}
+
+.businessBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid #006747;
+  color: #006747;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.businessBtn:hover {
+  background: #006747;
+  color: #FFFFFF;
+}
+
+.businessFooter {
+  font-size: 12.5px;
+  color: #475569;
+  text-align: center;
+  margin: 12px 0 0;
+}
+
+.businessConsultLink {
+  color: #006747;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.businessConsultLink:hover {
+  text-decoration: underline;
+}

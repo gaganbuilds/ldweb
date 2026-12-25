@@ -32,7 +32,7 @@ const formatSalary = (min, max, currency) => {
   return '';
 };
 
-export default function JobListings({ initialCategory = null }) {
+export default function JobListings({ initialCategory = null, embedded = false }) {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [savedJobs, setSavedJobs] = useState(new Set());
@@ -122,8 +122,8 @@ export default function JobListings({ initialCategory = null }) {
   };
 
   return (
-    <section className={styles.section}>
-      <div className={styles.container}>
+    <section className={`${styles.section} ${embedded ? styles.embeddedSection : ''}`}>
+      <div className={`${styles.container} ${embedded ? styles.embeddedContainer : ''}`}>
         
         {/* Main Content (Left) */}
         <div className={styles.mainContent}>

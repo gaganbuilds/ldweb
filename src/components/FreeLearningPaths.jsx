@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BarChart2, Clock, ArrowRight } from 'lucide-react';
 import { programsData, internshipsData } from '../data/programsData';
 import styles from './FreeLearningPaths.module.css';
@@ -7,7 +8,7 @@ const CATEGORIES = ['All Free Courses', 'AI', 'Development', 'Automation'];
 
 export const COURSES = [
   {
-    id: programsData['generative-ai'].id,
+    id: 'introduction-to-artificial-intelligence',
     title: 'Introduction to Artificial Intelligence',
     category: 'AI',
     duration: programsData['generative-ai'].duration,
@@ -15,11 +16,11 @@ export const COURSES = [
       'Explore the fundamentals of Artificial Intelligence, understand how intelligent systems work and discover practical AI applications.',
     badge: 'FREE COURSE',
     badgeTone: 'green',
-    href: `/programs/${programsData['generative-ai'].id}`,
+    href: '/courses/introduction-to-artificial-intelligence',
     available: true
   },
   {
-    id: programsData['python'].id,
+    id: 'introduction-to-python-programming',
     title: 'Introduction to Python Programming',
     category: 'Development',
     duration: programsData['python'].duration,
@@ -27,11 +28,11 @@ export const COURSES = [
       'Learn Python fundamentals, write your first programs and build a strong foundation in programming.',
     badge: 'BEGINNER FRIENDLY',
     badgeTone: 'blue',
-    href: `/programs/${programsData['python'].id}`,
+    href: '/courses/introduction-to-python-programming',
     available: true
   },
   {
-    id: programsData['full-stack-development'].id,
+    id: 'introduction-to-full-stack-development',
     title: 'Introduction to Full Stack Development',
     category: 'Development',
     duration: programsData['full-stack-development'].duration,
@@ -39,11 +40,11 @@ export const COURSES = [
       'Discover frontend and backend development, understand how modern web applications work and build your development foundation.',
     badge: 'FREE COURSE',
     badgeTone: 'green',
-    href: `/programs/${programsData['full-stack-development'].id}`,
+    href: '/courses/introduction-to-full-stack-development',
     available: true
   },
   {
-    id: internshipsData['java'].id,
+    id: 'introduction-to-java-programming',
     title: 'Introduction to Java Programming',
     category: 'Development',
     duration: internshipsData['java'].duration,
@@ -51,30 +52,33 @@ export const COURSES = [
       'Understand Java fundamentals, object-oriented programming and the concepts behind building software applications.',
     badge: 'FREE COURSE',
     badgeTone: 'green',
-    href: `/internships/${internshipsData['java'].id}`,
+    href: '/courses/introduction-to-java-programming',
     available: true
   },
   {
-    id: 'ai-automation',
+    id: 'introduction-to-ai-automation',
     title: 'Introduction to AI Automation',
     category: 'Automation',
-    duration: null,
+    duration: '1-2 Months',
     description:
       'Discover how AI-powered automation works and learn to create intelligent workflows that simplify repetitive tasks.',
     badge: 'FREE COURSE',
     badgeTone: 'green',
-    href: null,
-    available: false
+    href: '/courses/introduction-to-ai-automation',
+    available: true
   }
 ];
 
-export default function FreeLearningPaths() {
-  const [activeCategory, setActiveCategory] = useState('All Free Courses');
+export default function FreeLearningPaths({
+  courses = COURSES,
+  categories = CATEGORIES
+}) {
+  const [activeCategory, setActiveCategory] = useState(categories[0] || 'All Free Courses');
 
   const filteredCourses =
-    activeCategory === 'All Free Courses'
-      ? COURSES
-      : COURSES.filter((course) => course.category === activeCategory);
+    activeCategory === categories[0]
+      ? courses
+      : courses.filter((course) => course.category === activeCategory);
 
   return (
     <section className={styles.section} aria-labelledby="free-paths-heading">
@@ -85,7 +89,7 @@ export default function FreeLearningPaths() {
 
         <div className={styles.controlsRow}>
           <div className={styles.tabsList} role="tablist" aria-label="Course categories">
-            {CATEGORIES.map((category) => {
+            {categories.map((category) => {
               const isActive = activeCategory === category;
               return (
                 <button
@@ -102,15 +106,15 @@ export default function FreeLearningPaths() {
             })}
           </div>
 
-          <a href="/programs/python" className={styles.exploreAllBtn}>
+          <Link to="/courses" className={styles.exploreAllBtn}>
             <span>Explore All Free Courses</span>
             <ArrowRight size={15} strokeWidth={2.2} />
-          </a>
+          </Link>
         </div>
 
         <div className={styles.cardsGrid} role="tabpanel">
           {filteredCourses.map((course) => (
-            <article key={course.id} className={styles.card}>
+            <Link key={course.id} to={course.href} className={styles.card} style={{ textDecoration: 'none' }}>
               <div className={styles.cardBody}>
                 <h3 className={styles.cardTitle}>{course.title}</h3>
 
@@ -139,16 +143,12 @@ export default function FreeLearningPaths() {
                   {course.badge}
                 </span>
 
-                {course.available && course.href ? (
-                  <a href={course.href} className={styles.detailsLink}>
-                    <span>See Details</span>
-                    <ArrowRight size={15} strokeWidth={2.2} />
-                  </a>
-                ) : (
-                  <span className={styles.unavailableLabel}>Coming Soon</span>
-                )}
+                <span className={styles.detailsLink}>
+                  <span>See Details</span>
+                  <ArrowRight size={15} strokeWidth={2.2} />
+                </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

@@ -47,7 +47,8 @@ const getIconComponent = (iconName) => {
   }
 };
 
-export default function JobCategoriesSection() {
+export default function JobCategoriesSection({ layout = 'grid' }) {
+  const isVertical = layout === 'vertical';
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -154,13 +155,13 @@ export default function JobCategoriesSection() {
   }
 
   return (
-    <section className={styles.section}>
+    <section className={`${styles.section} ${isVertical ? styles.verticalSection : ''}`}>
       <div className={styles.container}>
         <h2 className={styles.title}>Explore Jobs by Category</h2>
         
         {/* Horizontal scroll container for responsiveness if > 3 */}
-        <div className={styles.gridContainer}>
-          <div className={styles.grid}>
+        <div className={`${styles.gridContainer} ${isVertical ? styles.verticalGridContainer : ''}`}>
+          <div className={`${styles.grid} ${isVertical ? styles.verticalGrid : ''}`}>
             {categories.map((cat) => (
               <div 
                 key={cat.id} 

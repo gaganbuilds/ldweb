@@ -1,0 +1,129 @@
+.card {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 24px 56px rgba(0, 28, 18, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #0F172A;
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 22px 18px 20px;
+  }
+}
+
+.heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+  text-align: center;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.primaryBtn {
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+  background: #006747;
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primaryBtn:hover {
+  background: #005238;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 103, 71, 0.24);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  color: #64748B;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #E2E8F0;
+}
+
+.emailBtn {
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #0F172A;
+  font-size: 14.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.emailBtn:hover {
+  border-color: #006747;
+  background: #F8FAFC;
+}
+
+.termsText {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #64748B;
+  text-align: center;
+}
+
+.termsLink {
+  color: #006747;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.certSection {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.certLabelRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #006747;
+}
+
+.certIcon {
+  color: #16A34A;
+}

@@ -1,0 +1,533 @@
+.section {
+  width: 100%;
+  background: #FFFFFF;
+  padding: 48px 0 72px;
+  border-top: 1px solid #E2E8F0;
+  color: #0F172A;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 36px 0 52px;
+  }
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 20px;
+  }
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .layoutGrid {
+    grid-template-columns: minmax(0, 68%) minmax(0, 32%);
+    gap: 36px;
+  }
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Curriculum Header & Modules */
+.outlineBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #006747;
+  margin: 0 0 6px;
+}
+
+.sectionHeading {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+}
+
+.modulesStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.moduleCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+.moduleHeaderBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  background: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.moduleHeaderBtn:hover {
+  background: #F8FAFC;
+}
+
+.moduleTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.moduleNumberBadge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.moduleTitle {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.moduleChevron {
+  color: #64748B;
+  flex-shrink: 0;
+}
+
+.moduleBody {
+  border-top: 1px solid #F1F5F9;
+  padding: 6px 22px 20px;
+}
+
+.lessonsList {
+  display: flex;
+  flex-direction: column;
+}
+
+.lessonRow {
+  padding: 14px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.lessonRow:last-child {
+  border-bottom: none;
+}
+
+.lessonHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lessonIcon {
+  color: #006747;
+  flex-shrink: 0;
+}
+
+.lessonTitle {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0F172A;
+  flex: 1;
+}
+
+.lessonDuration {
+  font-size: 12px;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.lessonDescription {
+  margin: 6px 0 0 26px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.moduleFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.detailsToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #006747;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.detailsToggleBtn:hover {
+  color: #004D35;
+}
+
+.exploreCourseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #D5EE69;
+  border: 1px solid #C5DF55;
+  color: #003D29;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.exploreCourseBtn:hover {
+  background: #e1f48b;
+  transform: translateY(-1px);
+}
+
+/* Certificate Showcase Card */
+.certShowcaseCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+@media (min-width: 768px) {
+  .certShowcaseCard {
+    grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+    gap: 28px;
+  }
+}
+
+.certPreviewCol {
+  width: 100%;
+}
+
+.certPreviewCol > div {
+  margin-top: 0;
+}
+
+.certInfoCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.certHeading {
+  font-size: 19px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.certDescription {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+.enrollBtn {
+  width: 100%;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: #006747;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.enrollBtn:hover {
+  background: #005238;
+  transform: translateY(-1px);
+}
+
+/* Sidebar Cards */
+.sidebarCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sidebarIcon {
+  color: #0F172A;
+  flex-shrink: 0;
+}
+
+.sidebarTitle {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+/* Learning Tracks */
+.tracksList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.trackItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.trackItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.trackLink {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #006747;
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.trackLink:hover {
+  text-decoration: underline;
+}
+
+.certBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #FEF3C7;
+  color: #92400E;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Delivered By: Instructors & Collaborators */
+.instructorGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.collaboratorGroup {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #F1F5F9;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.subTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.peopleList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.personRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.personAvatarImg,
+.personAvatarFallback {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.personAvatarFallback {
+  background: #00583C;
+  color: #D5EE69;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.personAvatarSmallImg,
+.personAvatarSmallFallback {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.personAvatarSmallFallback {
+  background: #00583C;
+  color: #D5EE69;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.personMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.personName {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.personRole {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #64748B;
+}
+
+/* Course Resources */
+.resourcesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resourceItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resourceLink {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #006747;
+  text-decoration: none;
+}
+
+.resourceLink:hover {
+  text-decoration: underline;
+}
+
+.resourceTitleStatic {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.resourceSubtitle {
+  font-size: 12.5px;
+  color: #64748B;
+}
+
+/* Topic Card */
+.topicsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.topicText {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #006747;
+}

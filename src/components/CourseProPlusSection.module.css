@@ -1,0 +1,247 @@
+.section {
+  width: 100%;
+  background: #FFFFFF;
+  padding: 56px 0 68px;
+  border-top: 1px solid #E2E8F0;
+  color: #0F172A;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 40px 0 52px;
+  }
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 20px;
+  }
+}
+
+.header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.heading {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+.outerFrame {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+@media (max-width: 767px) {
+  .outerFrame {
+    padding: 14px;
+  }
+}
+
+.proCard {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 103, 71, 0.14);
+  border-radius: 12px;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+@media (min-width: 860px) {
+  .proCard {
+    grid-template-columns: 270px 1fr;
+    gap: 28px;
+  }
+}
+
+/* Left Emerald Thumbnail */
+.thumbnailBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(circle at 80% 35%, #007451 0%, #00583C 65%, #00432D 100%);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.thumbnailGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(213, 238, 105, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(213, 238, 105, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.proBadge {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: #D5EE69;
+  color: #003D29;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.techVisual {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 78px;
+  height: 78px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(213, 238, 105, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.techDevicon {
+  font-size: 44px;
+  color: #D5EE69;
+}
+
+.logoChip {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  background: rgba(0, 46, 31, 0.72);
+  border: 1px solid rgba(213, 238, 105, 0.22);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+.thumbLogo {
+  height: 18px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Right Content */
+.contentBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.courseProTitle {
+  font-size: 21px;
+  font-weight: 800;
+  color: #0F172A;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 103, 71, 0.35);
+  text-underline-offset: 4px;
+  margin: 0;
+}
+
+.courseProSubtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0;
+}
+
+.benefitsRow {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.benefitItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.checkIcon {
+  color: #16A34A;
+  flex-shrink: 0;
+}
+
+.ctaArea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 8px;
+  background: #006747;
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ctaBtn:hover {
+  background: #005238;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 639px) {
+  .ctaBtn {
+    width: 100%;
+  }
+}
+
+.ctaNote {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}

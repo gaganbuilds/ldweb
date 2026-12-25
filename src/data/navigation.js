@@ -6,7 +6,7 @@ export const navigation = [
   {
     label: "AI Upskilling",
     items: [
-      { label: "AI For Students", href: "/programs/generative-ai" }
+      { label: "AI For Students", href: "/ai-for-students" }
     ]
   },
   {
@@ -18,15 +18,7 @@ export const navigation = [
     href: "/universities"
   },
   {
-    label: "About Us",
-    href: "/about"
-  },
-  {
-    label: "Careers",
-    href: "/careers"
-  },
-  {
-    label: "Partner With Us",
+    label: "For Companies",
     href: "/hire-from-us"
   }
 ];

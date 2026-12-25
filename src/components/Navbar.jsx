@@ -11,6 +11,22 @@ export default function Navbar({ variant = 'default' }) {
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
   const [openDropdownIndex, setOpenDropdownIndex] = useState(null);
   const headerRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  const openCatalog = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setIsCatalogOpen(true);
+  };
+
+  const scheduleCloseCatalog = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setIsCatalogOpen(false);
+    }, 160);
+  };
 
   // Body scroll lock
   useEffect(() => {
@@ -75,7 +91,12 @@ export default function Navbar({ variant = 'default' }) {
 
               if (nav.type === 'catalog') {
                 return (
-                  <li key={index} className={styles.navItem}>
+                  <li
+                    key={index}
+                    className={styles.navItem}
+                    onMouseEnter={openCatalog}
+                    onMouseLeave={scheduleCloseCatalog}
+                  >
                     <button
                       type="button"
                       className={`${styles.navButton} ${isCatalogOpen ? styles.catalogActiveBtn : ''}`}
@@ -154,6 +175,8 @@ export default function Navbar({ variant = 'default' }) {
       <CatalogMegaMenu
         isOpen={isCatalogOpen}
         onClose={() => setIsCatalogOpen(false)}
+        onMouseEnter={openCatalog}
+        onMouseLeave={scheduleCloseCatalog}
       />
 
       {/* Mobile Menu */}

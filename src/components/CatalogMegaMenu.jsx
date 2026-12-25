@@ -5,7 +5,7 @@ import CatalogSubmenu from './CatalogSubmenu';
 import CatalogPromotionalBanner from './CatalogPromotionalBanner';
 import styles from './CatalogMegaMenu.module.css';
 
-export default function CatalogMegaMenu({ isOpen, onClose }) {
+export default function CatalogMegaMenu({ isOpen, onClose, onMouseEnter, onMouseLeave }) {
   const [activeId, setActiveId] = useState('online-batches');
   const location = useLocation();
   const navigate = useNavigate();
@@ -37,7 +37,11 @@ export default function CatalogMegaMenu({ isOpen, onClose }) {
       role="dialog"
       aria-label="LearnDepth Academy Catalog"
     >
-      <div className={styles.megaMenuShell}>
+      <div
+        className={styles.megaMenuShell}
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+      >
         <div className={styles.megaMenuGrid}>
           <CatalogSidebar activeId={activeId} onSelect={setActiveId} />
           <CatalogSubmenu activeId={activeId} onNavigate={handleNavigate} />

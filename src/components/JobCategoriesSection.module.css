@@ -3,6 +3,35 @@
   background-color: #ffffff;
 }
 
+.verticalSection {
+  padding: 0;
+  background-color: transparent;
+}
+
+.verticalSection .title {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.verticalGridContainer {
+  overflow-x: visible;
+  padding-bottom: 0;
+}
+
+.verticalGrid {
+  grid-template-columns: 1fr !important;
+  min-width: 0 !important;
+  gap: 14px;
+}
+
+.verticalSection .card {
+  min-height: 0;
+}
+
+.verticalSection .cardTop {
+  padding: 18px 20px 10px;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;

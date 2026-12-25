@@ -3,6 +3,16 @@
   background-color: #f8fafc; /* Very light cool gray background for contrast */
 }
 
+.embeddedSection {
+  padding: 0;
+  background-color: transparent;
+}
+
+.embeddedContainer {
+  max-width: 100%;
+  gap: 24px;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;

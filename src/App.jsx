@@ -14,6 +14,8 @@ import HireFromUs from './pages/HireFromUs';
 import CertificateVerification from './pages/CertificateVerification';
 import PythonBootcampPage from './pages/PythonBootcampPage';
 import Universities from './pages/Universities';
+import CourseLandingPage from './pages/CourseLandingPage';
+import AIForStudents from './pages/AIForStudents';
 
 // Admin imports
 import { AuthProvider } from './admin/context/AuthContext';
@@ -81,6 +83,9 @@ function App() {
           <Route path="/verify-certificate" element={<CertificateVerification />} />
           <Route path="/python-bootcamp" element={<PythonBootcampPage />} />
           <Route path="/universities" element={<Universities />} />
+          <Route path="/courses" element={<Navigate to="/courses/python-full-stack-development" replace />} />
+          <Route path="/courses/:slug" element={<CourseLandingPage />} />
+          <Route path="/ai-for-students" element={<AIForStudents />} />
           
           {/* Admin Routes */}
           <Route path="/admin/login" element={<AdminLogin />} />

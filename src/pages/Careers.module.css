@@ -1,0 +1,44 @@
+.jobsWorkspace {
+  width: 100%;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  padding: 56px 0 72px;
+}
+
+@media (max-width: 767px) {
+  .jobsWorkspace {
+    padding: 40px 0 52px;
+  }
+}
+
+.jobsContainer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 36px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .jobsContainer {
+    grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  .jobsContainer {
+    padding: 0 20px;
+  }
+}
+
+.categoriesCol {
+  width: 100%;
+}
+
+.listingsCol {
+  width: 100%;
+  min-width: 0;
+}

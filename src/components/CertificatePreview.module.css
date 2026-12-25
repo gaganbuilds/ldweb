@@ -1,0 +1,267 @@
+.previewWrapper {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.certificateCard {
+  position: relative;
+  width: 100%;
+  background: #FFFDF8;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 0 6px 18px rgba(0, 56, 38, 0.08);
+  padding: 14px 92px 14px 18px;
+  min-height: 176px;
+}
+
+.leftBorderAccent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #006747 0%, #16A34A 65%, #D97706 100%);
+}
+
+.rightGoldRibbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 84px;
+  background: linear-gradient(180deg, #FEF9EC 0%, #FDF3D7 100%);
+  border-left: 1px solid rgba(217, 119, 6, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 8px 12px;
+  z-index: 2;
+}
+
+.sealBadge {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  padding: 3px;
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sealInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #FFFBEB;
+  border: 1px dashed #B45309;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.sealTop {
+  font-size: 5.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #92400E;
+}
+
+.sealMark {
+  font-size: 13px;
+  font-weight: 800;
+  color: #006747;
+  margin: 1px 0;
+}
+
+.sealBottom {
+  font-size: 5.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #92400E;
+}
+
+.verifyStub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.verifyText {
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6B7280;
+  text-align: center;
+}
+
+.miniGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 6px);
+  gap: 2px;
+}
+
+.miniGrid span {
+  width: 6px;
+  height: 6px;
+  background: #1F2937;
+  opacity: 0.75;
+  border-radius: 1px;
+}
+
+.watermark {
+  position: absolute;
+  left: 38%;
+  top: 52%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(0, 103, 71, 0.065);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.contentArea {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brandHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logoPill {
+  display: inline-flex;
+  align-items: center;
+  background: #00583C;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+.certLogo {
+  height: 16px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.titleBlock {
+  margin-top: 2px;
+}
+
+.certTitle {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #00583C;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.certSubtitle {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #6B7280;
+  margin: 1px 0 0;
+}
+
+.recipientBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.presentedTo {
+  font-size: 7.5px;
+  color: #6B7280;
+  margin: 0;
+}
+
+.studentName {
+  font-size: 12px;
+  font-weight: 700;
+  color: #006747;
+  margin: 0;
+}
+
+.completionCopy {
+  font-size: 7.5px;
+  color: #4B5563;
+  margin: 1px 0 0;
+}
+
+.courseName {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.completionDate {
+  font-size: 7px;
+  color: #6B7280;
+  margin: 1px 0 0;
+}
+
+.signatureRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+
+.signatureBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.signatureLine {
+  width: 72px;
+  height: 1px;
+  background: #9CA3AF;
+  margin-bottom: 2px;
+}
+
+.signatureName {
+  font-size: 7px;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.signatureRole {
+  font-size: 6.5px;
+  color: #6B7280;
+}
+
+@media (max-width: 479px) {
+  .certificateCard {
+    padding: 12px 74px 12px 14px;
+  }
+
+  .rightGoldRibbon {
+    width: 68px;
+  }
+
+  .sealBadge {
+    width: 44px;
+    height: 44px;
+  }
+}

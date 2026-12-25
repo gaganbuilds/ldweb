@@ -1,119 +1,73 @@
-import React, { useEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Navbar from './Navbar';
 import styles from './CareersHero.module.css';
 
 export default function CareersHero() {
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    // Basic animation for entry
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add(styles.animate);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
+  const scrollToJobs = (e) => {
+    const target = document.getElementById('open-positions');
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-
-    return () => {
-      if (containerRef.current) observer.unobserve(containerRef.current);
-    };
-  }, []);
+  };
 
   return (
-    <section className={styles.heroSection} ref={containerRef}>
-      
-      {/* Abstract Background Effects */}
-      <div className={styles.bgEffects}>
-        <div className={styles.glowTop}></div>
-        <div className={styles.glowBottom}></div>
-      </div>
+    <div className={styles.emeraldWrapper}>
+      <div className={styles.gridOverlay} aria-hidden="true" />
+      <Navbar variant="home" />
+      <section className={styles.heroSection} aria-labelledby="careers-hero-heading">
 
       <div className={styles.container}>
-        
-        {/* Top Text Content */}
-        <div className={styles.heroTextContent}>
-          
-          {/* Floating UI Notification Chips */}
-          <div className={styles.chipsMobileWrapper}>
-            <div className={`${styles.floatingChip} ${styles.chipLeft}`}>
-              <span className={styles.statusDot}></span>
-              <span className={styles.chipText}><strong>Interview booked</strong> · just now</span>
-            </div>
-
-            <div className={`${styles.floatingChip} ${styles.chipRightTop}`}>
-              <span className={styles.statusDot} style={{ background: '#3b82f6' }}></span>
-              <span className={styles.chipText}><strong>Application received</strong> · today</span>
-            </div>
-
-            <div className={`${styles.floatingChip} ${styles.chipRightBottom}`}>
-              <span className={styles.statusDot} style={{ background: '#f43f5e' }}></span>
-              <span className={styles.chipText}><strong>New opportunity</strong> · just now</span>
-            </div>
-          </div>
-
-          {/* Headline */}
-          <h1 className={styles.headline}>
-            <span className={styles.headlineDark}>Build Your Career</span><br />
-            <span className={styles.headlineAccent}>with LearnDepth.</span>
+        {/* Left Column */}
+        <div className={styles.leftColumn}>
+          <h1 id="careers-hero-heading" className={styles.heading}>
+            Let&apos;s build something great together
           </h1>
 
           <p className={styles.description}>
-            Join a team building practical learning experiences, technology, and opportunities that help people move closer to their careers.
+            We&apos;re on a mission to bridge the gap between learning and industry by making practical technology skills and meaningful career opportunities accessible to everyone.
           </p>
+
+          <div className={styles.ctaRow}>
+            <a
+              href="#open-positions"
+              onClick={scrollToJobs}
+              className={styles.primaryBtn}
+            >
+              Explore Careers
+            </a>
+
+            <Link to="/hire-from-us" className={styles.secondaryBtn}>
+              Our Hiring Process
+            </Link>
+          </div>
+
+          <a
+            href="#open-positions"
+            onClick={scrollToJobs}
+            className={styles.supportingLink}
+          >
+            Want to become a part of LearnDepth?
+          </a>
         </div>
 
-        {/* Feature Cards Container */}
-        <div className={styles.cardsContainer}>
-          
-          {/* Card 1: For Candidates (Dark) */}
-          <div className={`${styles.featureCard} ${styles.darkCard}`}>
-            <div className={styles.cardHeader}>
-              <span className={styles.cardEyebrow}>FOR CANDIDATES</span>
-            </div>
-            
-            <h2 className={styles.cardTitle}>
-              Find your <span className={styles.cardAccentLighter}>next opportunity.</span>
-            </h2>
-            
-            <p className={styles.cardDesc}>
-              Explore roles at LearnDepth where you can work on meaningful products, collaborate with a growing team, and build skills that create real-world impact.
-            </p>
-            
-            <Link to="/careers/jobs" className={`${styles.cardBtn} ${styles.btnPrimary}`}>
-              View Open Positions <ArrowRight size={18} />
-            </Link>
+        {/* Right Column: Overlapping Geometric Composition */}
+        <div className={styles.rightColumn} aria-hidden="true">
+          <div className={styles.geoStage}>
+            <div className={styles.geoPurple} />
+            <div className={styles.geoCyanLight} />
+            <div className={styles.geoCyanDeep} />
           </div>
-
-          {/* Card 2: For Employers (Light) */}
-          <div className={`${styles.featureCard} ${styles.lightCard}`}>
-            <div className={styles.cardHeader}>
-              <span className={styles.cardEyebrow}>FOR EMPLOYERS</span>
-            </div>
-            
-            <h2 className={styles.cardTitle}>
-              Build your <span className={styles.cardAccent}>next team.</span>
-            </h2>
-            
-            <p className={styles.cardDesc}>
-              Looking for skilled, motivated talent? Connect with LearnDepth to explore opportunities for hiring, collaboration, and industry engagement.
-            </p>
-            
-            <Link to="/contact" className={`${styles.cardBtn} ${styles.btnSecondary}`}>
-              Partner With Us <ArrowRight size={18} />
-            </Link>
-          </div>
-          
         </div>
       </div>
-    </section>
+
+      {/* Bottom Seam Overlapping Rectangular Bars */}
+      <div className={styles.bottomSeam} aria-hidden="true">
+        <div className={styles.seamPink} />
+        <div className={styles.seamDark} />
+        <div className={styles.seamCream} />
+      </div>
+      </section>
+    </div>
   );
 }
