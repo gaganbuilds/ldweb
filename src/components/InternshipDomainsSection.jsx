@@ -19,52 +19,52 @@ export const INTERNSHIP_DOMAINS = [
   {
     title: 'Artificial Intelligence & Machine Learning',
     icon: BrainCircuit,
-    href: '/internships/machine-learning'
+    href: '/#internship-form'
   },
   {
     title: 'Full Stack Development',
     icon: Layers,
-    href: '/programs/full-stack-development'
+    href: '/#internship-form'
   },
   {
     title: 'Data Science & Analytics',
     icon: BarChart3,
-    href: '/internships/data-science'
+    href: '/#internship-form'
   },
   {
     title: 'Generative AI & Agentic AI',
     icon: Sparkles,
-    href: '/internships/ai'
+    href: '/#internship-form'
   },
   {
     title: 'Python & Java Programming',
     icon: Code2,
-    href: '/internships/python'
+    href: '/#internship-form'
   },
   {
     title: 'AI Automation & Workflow Development',
     icon: Workflow,
-    href: '#internship-form'
+    href: '/#internship-form'
   },
   {
     title: 'Digital Marketing & Growth',
     icon: Megaphone,
-    href: '/internships/sales-marketing'
+    href: '/#internship-form'
   },
   {
     title: 'Sales & Business Development',
     icon: Briefcase,
-    href: '/internships/sales-marketing'
+    href: '/#internship-form'
   },
   {
     title: 'Video Editing & Creative Production',
     icon: Video,
-    href: '#internship-form'
+    href: '/#internship-form'
   },
   {
     title: 'Content Writing & Content Strategy',
     icon: PenTool,
-    href: '#internship-form'
+    href: '/#internship-form'
   }
 ];
 

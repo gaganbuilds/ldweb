@@ -21,14 +21,14 @@ const LEARN_LINKS = [
 ];
 
 const INTERNSHIP_LINKS = [
-  { label: 'Artificial Intelligence', href: '/internships/ai' },
-  { label: 'Machine Learning', href: '/internships/machine-learning' },
-  { label: 'Data Science', href: '/internships/data-science' },
-  { label: 'Python Development', href: '/internships/python' },
-  { label: 'Web Development', href: '/internships/web-development' },
-  { label: 'App Development', href: '/internships/app-development' },
-  { label: 'Java Development', href: '/internships/java' },
-  { label: 'Sales & Marketing', href: '/internships/sales-marketing' }
+  { label: 'Artificial Intelligence', href: '/#internship-form' },
+  { label: 'Machine Learning', href: '/#internship-form' },
+  { label: 'Data Science', href: '/#internship-form' },
+  { label: 'Python Development', href: '/#internship-form' },
+  { label: 'Web Development', href: '/#internship-form' },
+  { label: 'App Development', href: '/#internship-form' },
+  { label: 'Java Development', href: '/#internship-form' },
+  { label: 'Sales & Marketing', href: '/#internship-form' }
 ];
 
 const TECHNOLOGY_LINKS = [

@@ -226,7 +226,7 @@ export const courseLandingData = {
     tracks: [
       { title: 'Data Science Program', href: '/courses/data-science', certified: true },
       { title: 'Python Full Stack Developer', href: '/courses/python-full-stack-development', certified: true },
-      { title: 'Data Science Internship', href: '/internships/data-science', certified: true }
+      { title: 'Data Science Internship', href: '/#internship-form', certified: true }
     ],
     instructors: [VERIFIED_INSTRUCTORS.gagan],
     collaborators: [],
@@ -332,7 +332,7 @@ export const courseLandingData = {
     ],
     tracks: [
       { title: 'Python Full Stack Developer', href: '/courses/python-full-stack-development', certified: true },
-      { title: 'Web Development Internship', href: '/internships/web-development', certified: true }
+      { title: 'Web Development Internship', href: '/#internship-form', certified: true }
     ],
     instructors: [VERIFIED_INSTRUCTORS.gagan],
     collaborators: [],
@@ -534,7 +534,7 @@ export const courseLandingData = {
     tracks: [
       { title: 'Machine Learning Program', href: '/courses/machine-learning', certified: true },
       { title: 'Introduction to SQL', href: '/courses/introduction-to-sql', certified: true },
-      { title: 'Data Science Internship', href: '/internships/data-science', certified: true }
+      { title: 'Data Science Internship', href: '/#internship-form', certified: true }
     ],
     instructors: [VERIFIED_INSTRUCTORS.gagan],
     collaborators: [],
@@ -640,7 +640,7 @@ export const courseLandingData = {
     tracks: [
       { title: 'Generative AI & LLMs Program', href: '/courses/generative-ai', certified: true },
       { title: 'Data Science Program', href: '/courses/data-science', certified: true },
-      { title: 'Machine Learning Internship', href: '/internships/machine-learning', certified: true }
+      { title: 'Machine Learning Internship', href: '/#internship-form', certified: true }
     ],
     instructors: [VERIFIED_INSTRUCTORS.gagan],
     collaborators: [],
@@ -1032,7 +1032,7 @@ export const courseLandingData = {
     ],
     tracks: [
       { title: 'Python Full Stack Developer', href: '/courses/python-full-stack-development', certified: true },
-      { title: 'Web Development Internship', href: '/internships/web-development', certified: true }
+      { title: 'Web Development Internship', href: '/#internship-form', certified: true }
     ],
     instructors: [VERIFIED_INSTRUCTORS.gagan],
     collaborators: [],
@@ -1126,13 +1126,13 @@ export const courseLandingData = {
       }
     ],
     tracks: [
-      { title: 'Java Development Internship', href: '/internships/java', certified: true },
+      { title: 'Java Development Internship', href: '/#internship-form', certified: true },
       { title: 'Data Structures & Algorithms', href: '/programs/dsa', certified: true }
     ],
     instructors: [VERIFIED_INSTRUCTORS.gagan],
     collaborators: [],
     resources: [
-      { title: 'Java Internship Track', subtitle: 'Explore Java internship opportunities', href: '/internships/java' },
+      { title: 'Java Internship Track', subtitle: 'Explore Java internship opportunities', href: '/#internship-form' },
       { title: 'Certificate Verification', subtitle: 'Verify issued LearnDepth credentials', href: '/verify-certificate' }
     ],
     topics: ['Java Programming', 'Object-Oriented Design'],
