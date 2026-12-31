@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, LoaderCircle } from 'lucide-react';
 import { supabase } from '../admin/services/supabase';
+import { submitCentralizedEnquiry } from '../admin/services/formManagementService';
 import { TRAINING_DOMAINS } from '../data/universitiesData';
 import styles from '../pages/Universities.module.css';
 
@@ -100,6 +101,30 @@ export default function UniversityPartnershipForm() {
       ]);
 
       if (error) throw error;
+
+      await submitCentralizedEnquiry({
+        formId: 'university_partnership',
+        formCategory: 'university',
+        sourcePage: 'Website - Universities Page',
+        submitterName: form.contactName.trim(),
+        organization: form.institutionName.trim(),
+        email: form.officialEmail.trim(),
+        phone: form.phone.trim(),
+        payload: {
+          institution_name: form.institutionName.trim(),
+          contact_name: form.contactName.trim(),
+          designation: form.designation.trim(),
+          official_email: form.officialEmail.trim(),
+          phone: form.phone.trim(),
+          website: form.website.trim() || '',
+          state_city: form.stateCity.trim(),
+          student_count: form.studentCount.trim() || '',
+          training_domains: form.domains.join(', '),
+          requirements: form.requirements.trim() || '',
+        },
+        legacyTable: 'program_enquiries',
+      });
+
       setStatus('success');
       setForm(INITIAL_FORM);
     } catch (err) {

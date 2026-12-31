@@ -10,7 +10,7 @@ export const CAREER_PATHS = [
       'Build your Python programming, backend development and frontend skills to create complete web applications and become a job-ready full stack developer.',
     duration: programsData['full-stack-development'].duration,
     mode: programsData['full-stack-development'].mode,
-    href: `/programs/${programsData['full-stack-development'].id}`,
+    href: '/roadmaps/python-full-stack',
     accentColor: '#F59E0B',
     endpointColor: '#D5EE69'
   },
@@ -21,7 +21,7 @@ export const CAREER_PATHS = [
       'Learn Python, SQL, data visualization and analytics to transform raw data into meaningful business insights and decisions.',
     duration: programsData['data-science'].duration,
     mode: programsData['data-science'].mode,
-    href: `/programs/${programsData['data-science'].id}`,
+    href: '/roadmaps/data-analyst',
     accentColor: '#10B981',
     endpointColor: '#D5EE69'
   },
@@ -32,7 +32,7 @@ export const CAREER_PATHS = [
       'Explore artificial intelligence, large language models, Generative AI and AI agents to build intelligent real-world applications.',
     duration: programsData['generative-ai'].duration,
     mode: programsData['generative-ai'].mode,
-    href: `/programs/${programsData['generative-ai'].id}`,
+    href: '/roadmaps/generative-ai',
     accentColor: '#38BDF8',
     endpointColor: '#EF4444'
   },
@@ -43,7 +43,7 @@ export const CAREER_PATHS = [
       'Develop practical skills in data analysis, statistics, machine learning and predictive modelling through hands-on projects.',
     duration: programsData['machine-learning'].duration,
     mode: programsData['machine-learning'].mode,
-    href: `/programs/${programsData['machine-learning'].id}`,
+    href: '/roadmaps/ai-engineer',
     accentColor: '#22C55E',
     endpointColor: '#D5EE69'
   }

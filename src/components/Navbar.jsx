@@ -1,17 +1,29 @@
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X, ChevronDown, Phone } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone, LayoutDashboard, BookOpen, User, Settings, LogOut, Shield } from 'lucide-react';
 import { navigation } from '../data/navigation';
+import { useAuth } from '../admin/hooks/useAuth';
+import { getAppUrl } from '../utils/platformUrls';
 import CatalogMegaMenu from './CatalogMegaMenu';
 import MobileCatalogMenu from './MobileCatalogMenu';
 import styles from './Navbar.module.css';
 
 export default function Navbar({ variant = 'default' }) {
   const isHome = variant === 'home';
+  const { session, user, profile, isAdmin, signOut } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [openDropdownIndex, setOpenDropdownIndex] = useState(null);
   const headerRef = useRef(null);
   const closeTimerRef = useRef(null);
+
+  const studentName =
+    profile?.full_name ||
+    user?.user_metadata?.full_name ||
+    user?.email?.split('@')[0] ||
+    'Account';
+  const avatarUrl = profile?.avatar_url || user?.user_metadata?.avatar_url || '';
+  const initial = studentName.charAt(0).toUpperCase();
 
   const openCatalog = () => {
     if (closeTimerRef.current) {
@@ -46,11 +58,13 @@ export default function Navbar({ variant = 'default' }) {
       if (e.key === 'Escape') {
         setIsMobileMenuOpen(false);
         setIsCatalogOpen(false);
+        setIsAccountOpen(false);
       }
     };
     const handleClickOutside = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
         setIsCatalogOpen(false);
+        setIsAccountOpen(false);
       }
     };
     document.addEventListener('keydown', handleEscape);
@@ -160,6 +174,66 @@ export default function Navbar({ variant = 'default' }) {
             {isHome && <Phone size={15} strokeWidth={2.2} aria-hidden="true" />}
             <span>Free Consultation</span>
           </a>
+
+          {!session ? (
+            <div className={styles.authActionGroup}>
+              <a href={getAppUrl('/signin')} className={styles.authSignInLink}>
+                Sign In
+              </a>
+              <a href={getAppUrl('/signup')} className={styles.authSignUpBtn}>
+                Sign Up
+              </a>
+            </div>
+          ) : (
+            <div className={styles.accountMenuWrap}>
+              <button
+                type="button"
+                className={styles.accountTrigger}
+                onClick={() => setIsAccountOpen((prev) => !prev)}
+                aria-expanded={isAccountOpen}
+              >
+                {avatarUrl ? (
+                  <img src={avatarUrl} alt={studentName} className={styles.accountAvatarImg} />
+                ) : (
+                  <span className={styles.accountAvatarFallback}>{initial}</span>
+                )}
+                <span className={styles.accountName}>{studentName}</span>
+                <ChevronDown size={14} />
+              </button>
+
+              {isAccountOpen && (
+                <div className={styles.accountDropdown}>
+                  <a href={getAppUrl('/dashboard')} className={styles.accountDropItem}>
+                    <LayoutDashboard size={15} /> My Dashboard
+                  </a>
+                  <a href={getAppUrl('/my-learning')} className={styles.accountDropItem}>
+                    <BookOpen size={15} /> My Learning
+                  </a>
+                  <a href={getAppUrl('/profile')} className={styles.accountDropItem}>
+                    <User size={15} /> My Profile
+                  </a>
+                  <a href={getAppUrl('/settings')} className={styles.accountDropItem}>
+                    <Settings size={15} /> Settings
+                  </a>
+                  {isAdmin && (
+                    <a href="/admin/dashboard" className={styles.accountDropItem}>
+                      <Shield size={15} /> Admin Panel
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    className={`${styles.accountDropItem} ${styles.accountLogout}`}
+                    onClick={async () => {
+                      setIsAccountOpen(false);
+                      await signOut();
+                    }}
+                  >
+                    <LogOut size={15} /> Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
           
           <button 
             className={styles.mobileMenuBtn}
@@ -271,6 +345,27 @@ export default function Navbar({ variant = 'default' }) {
             })}
           </ul>
           <div className={styles.mobileNavFooter}>
+             {!session ? (
+               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 10 }}>
+                 <a href={getAppUrl('/signin')} className={styles.primaryCtaMobile} onClick={() => setIsMobileMenuOpen(false)}>Sign In</a>
+                 <a href={getAppUrl('/signup')} className={styles.primaryCtaMobile} onClick={() => setIsMobileMenuOpen(false)}>Sign Up</a>
+               </div>
+             ) : (
+               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 10 }}>
+                 <a href={getAppUrl('/dashboard')} className={styles.primaryCtaMobile} onClick={() => setIsMobileMenuOpen(false)}>My Dashboard ({studentName})</a>
+                 <button
+                   type="button"
+                   className={styles.primaryCtaMobile}
+                   style={{ width: '100%', cursor: 'pointer' }}
+                   onClick={async () => {
+                     setIsMobileMenuOpen(false);
+                     await signOut();
+                   }}
+                 >
+                   Logout
+                 </button>
+               </div>
+             )}
              <a href="tel:+919980855683" className={styles.primaryCtaMobile} onClick={() => setIsMobileMenuOpen(false)}>Free Consultation</a>
           </div>
         </div>

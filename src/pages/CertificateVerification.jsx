@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { Search, CheckCircle, XCircle, AlertTriangle, Loader2 } from 'lucide-react';
 import { certificateService } from '../admin/services/certificateService';
+import { phase4Service } from '../services/phase4Service';
 import { Lock, Copy, Check } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -168,23 +170,30 @@ function CertificateRetrieval({ onVerify }) {
 }
 
 export default function CertificateVerification() {
-  const [certificateNumber, setCertificateNumber] = useState('');
+  const { certificateId: routeCertId } = useParams();
+  const [certificateNumber, setCertificateNumber] = useState(routeCertId || '');
   const [result, setResult] = useState(null); // 'valid', 'revoked', 'not_found', 'error'
   const [certificateData, setCertificateData] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const handleVerify = async (e) => {
-    e.preventDefault();
-    if (!certificateNumber.trim()) return;
+  const runVerification = async (rawNumber) => {
+    const cleanNumber = String(rawNumber || '').trim();
+    if (!cleanNumber) return;
 
     setLoading(true);
     setResult(null);
     setCertificateData(null);
 
     try {
-      const cleanNumber = certificateNumber.trim();
-      const { data, error } = await certificateService.verifyCertificate(cleanNumber);
+      const publicRes = await phase4Service.verifyCertificatePublic(cleanNumber);
+      if (publicRes.data) {
+        setResult(publicRes.data.status === 'valid' ? 'valid' : 'revoked');
+        setCertificateData(publicRes.data);
+        setLoading(false);
+        return;
+      }
 
+      const { data, error } = await certificateService.verifyCertificate(cleanNumber);
       if (error) {
         if (error.code === 'PGRST116' || error.message?.includes('single row')) {
           setResult('not_found');
@@ -192,20 +201,28 @@ export default function CertificateVerification() {
           setResult('error');
         }
       } else if (data) {
-        if (data.status === 'valid') {
-          setResult('valid');
-        } else {
-          setResult('revoked');
-        }
+        setResult(data.status === 'valid' ? 'valid' : 'revoked');
         setCertificateData(data);
       } else {
         setResult('not_found');
       }
-    } catch (err) {
+    } catch {
       setResult('error');
     } finally {
       setLoading(false);
     }
+  };
+
+  useEffect(() => {
+    if (routeCertId) {
+      setCertificateNumber(routeCertId);
+      runVerification(routeCertId);
+    }
+  }, [routeCertId]);
+
+  const handleVerify = async (e) => {
+    e.preventDefault();
+    runVerification(certificateNumber);
   };
 
   const formatDate = (dateString) => {

@@ -3,6 +3,7 @@ import { Send } from 'lucide-react';
 import styles from './InternshipLeadSection.module.css';
 import LeadSuccessState from './LeadSuccessState';
 import { supabase } from '../admin/services/supabase';
+import { submitCentralizedEnquiry } from '../admin/services/formManagementService';
 
 const internshipDomains = [
   "Machine Learning Internship",
@@ -122,7 +123,28 @@ export default function InternshipLeadForm() {
       console.error('Error submitting form:', error);
       throw error;
     }
-    
+
+    await submitCentralizedEnquiry({
+      formId: 'internship_enquiry',
+      formCategory: 'other',
+      sourcePage: 'Homepage - Internship Enquiry',
+      submitterName: data.fullName,
+      organization: data.college,
+      email: data.email,
+      phone: data.mobile,
+      payload: {
+        full_name: data.fullName,
+        email: data.email,
+        phone: data.mobile,
+        college: data.college,
+        current_year: data.currentYear,
+        interested_internship: data.domain,
+        message: data.message,
+      },
+      legacyTable: 'internship_enquiries',
+      legacyId: result?.[0]?.id || null,
+    });
+
     return result;
   };
 

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, CheckCircle, BookOpen, User, Phone, Mail, GraduationCap, Briefcase } from 'lucide-react';
 import styles from './ProgramEnquiryModal.module.css';
 import { supabase } from '../admin/services/supabase';
+import { submitCentralizedEnquiry } from '../admin/services/formManagementService';
 
 export default function ProgramEnquiryModal({ 
   isOpen, 
@@ -95,7 +96,32 @@ export default function ProgramEnquiryModal({
         }]);
 
       if (error) throw error;
-      
+
+      const lowerProgram = `${formData.program_id || ''} ${pName || ''}`.toLowerCase();
+      const isCorporate = lowerProgram.includes('corporate');
+      const isPartnership = lowerProgram.includes('partner');
+      const formCategory = isCorporate
+        ? 'corporate-training'
+        : isPartnership
+          ? 'partnership'
+          : 'other';
+
+      await submitCentralizedEnquiry({
+        formId: isCorporate ? 'corporate_training' : isPartnership ? 'partnership_enquiry' : 'program_enquiry',
+        formCategory,
+        sourcePage: 'Website - Program Enquiry Modal',
+        submitterName: formData.full_name,
+        organization: formData.college,
+        email: formData.email,
+        phone: formData.phone,
+        payload: {
+          ...formData,
+          program_name: pName,
+        },
+        legacyTable: 'program_enquiries',
+        legacyId: data?.[0]?.id || null,
+      });
+
       setStatus('success');
     } catch (err) {
       console.error('Error submitting enquiry:', err);
