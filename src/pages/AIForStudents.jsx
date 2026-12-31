@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../admin/hooks/useAuth';
+import { getAppUrl } from '../utils/platformUrls';
 import { ArrowRight, Sparkles, TrendingUp } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import Navbar from '../components/Navbar';
@@ -67,6 +69,17 @@ const ADVANTAGE_BLOCKS = [
 ];
 
 export default function AIForStudents() {
+  const { session } = useAuth();
+  const navigate = useNavigate();
+
+  const handleStartLearningFree = () => {
+    const target = getAppUrl(session ? '/dashboard' : '/signin');
+    if (target.startsWith('http')) {
+      window.location.href = target;
+    } else {
+      navigate(target);
+    }
+  };
   return (
     <div className={styles.pageRoot}>
       <SEOHead
@@ -113,13 +126,15 @@ export default function AIForStudents() {
               </p>
 
               <div className={styles.ctaRow}>
-                <Link
-                  to="/courses/introduction-to-artificial-intelligence"
+                <button
+                  type="button"
+                  onClick={handleStartLearningFree}
                   className={styles.primaryBtn}
+                  style={{ border: 'none', cursor: 'pointer' }}
                 >
                   <span>Start Learning for Free</span>
                   <ArrowRight size={16} strokeWidth={2.3} aria-hidden="true" />
-                </Link>
+                </button>
 
                 <Link
                   to="/courses/generative-ai"

@@ -238,7 +238,7 @@ export const courseQualityService = {
       }
     });
 
-    // G. Learning Rules Checks
+    // G. Learning Rules & Certification Checks
     const normalizedRules = normalizeCourseRules(course);
     const rulesValidation = validateCourseRules(normalizedRules, modules, prerequisites);
     rulesValidation.errors.forEach((err) => {
@@ -247,6 +247,72 @@ export const courseQualityService = {
     rulesValidation.warnings.forEach((w) => {
       addIssue('warning', 'learningRules', 'Learning Rule Warning', w, 'access');
     });
+
+    const certEnabled =
+      Boolean(course.certificate_available) && normalizedRules.certificate_rules.enabled !== false;
+
+    if (certEnabled) {
+      let tplQuery = supabase.from('certificate_templates').select('id').limit(1);
+      if (course.certificate_template_id) {
+        tplQuery = supabase
+          .from('certificate_templates')
+          .select('id')
+          .eq('id', course.certificate_template_id)
+          .limit(1);
+      } else {
+        tplQuery = supabase
+          .from('certificate_templates')
+          .select('id')
+          .eq('is_default', true)
+          .limit(1);
+      }
+      const { data: tplRows } = await tplQuery;
+      if (!tplRows || tplRows.length === 0) {
+        addIssue(
+          'critical',
+          'certificate',
+          'Missing Certificate Template',
+          'Select a valid certificate template or create a default template before publishing.',
+          'certification'
+        );
+      }
+
+      const certMinProg = Number(normalizedRules.certificate_rules.min_progress_percent ?? 100);
+      if (Number.isNaN(certMinProg) || certMinProg < 1 || certMinProg > 100) {
+        addIssue(
+          'critical',
+          'certificate',
+          'Invalid Certificate Progress Threshold',
+          'Minimum progress for certificate eligibility must be between 1% and 100%.',
+          'certification'
+        );
+      }
+
+      if (normalizedRules.completion_rules.require_quizzes_passed && quizzes.length === 0) {
+        addIssue(
+          'warning',
+          'certificate',
+          'Quiz Requirement Without Quizzes',
+          'Quiz passing is required for certification, but this course has no quizzes yet.',
+          'certification'
+        );
+      }
+
+      const reqProj =
+        Boolean(course.require_project_approval) ||
+        Boolean(normalizedRules.certificate_rules.require_project_approval) ||
+        Boolean(normalizedRules.completion_rules.require_projects_approved);
+      const publishedProjects = projects.filter((p) => p.publication_status === 'published');
+      if (reqProj && publishedProjects.length === 0) {
+        addIssue(
+          'warning',
+          'certificate',
+          'Project Approval Without Published Projects',
+          'Project approval is required for certification, but no published projects exist.',
+          'certification'
+        );
+      }
+    }
 
     const criticalCount = issues.filter((i) => i.severity === 'critical').length;
     const warningCount = issues.filter((i) => i.severity === 'warning').length;
@@ -270,7 +336,7 @@ export const courseQualityService = {
       exercises: statusFor('exercises', exercises.length > 0 || lessons.some((l) => l.lesson_type === 'exercise')),
       projects: statusFor('projects', projects.length > 0 || lessons.some((l) => l.lesson_type === 'project')),
       learningRules: statusFor('learningRules', true),
-      certificate: normalizedRules.certificate_rules.enabled ? (rulesValidation.errors.some((e) => e.toLowerCase().includes('certificate')) ? 'failed' : 'passed') : 'not_applicable',
+      certificate: certEnabled ? statusFor('certificate', true) : 'not_applicable',
       publishing: readiness === 'blocked' ? 'failed' : readiness === 'ready_with_warnings' ? 'warning' : 'passed',
     };
 

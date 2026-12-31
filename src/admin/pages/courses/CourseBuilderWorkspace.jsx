@@ -35,6 +35,8 @@ import { courseMarketplaceService } from '../../../services/courseMarketplaceSer
 import { courseCurriculumService } from '../../../services/courseCurriculumService';
 import { getAppUrl } from '../../../utils/platformUrls';
 import CourseOverviewEditor from './CourseOverviewEditor';
+import CourseCertificationSettings from './CourseCertificationSettings';
+import CourseSeoEditor from './CourseSeoEditor';
 import CurriculumBuilder from './CurriculumBuilder';
 import ResourceLibrary from '../resources/ResourceLibrary';
 import AdminAssessmentDashboard from '../assessments/AdminAssessmentDashboard';
@@ -54,8 +56,8 @@ const AUTHORING_SECTIONS = [
   { key: 'exercises', label: 'Practical Exercises', icon: Code2, phase: 6, ready: true },
   { key: 'projects', label: 'Projects & Assignments', icon: Sparkles, phase: 7, ready: true },
   { key: 'access', label: 'Access & Settings', icon: Settings, phase: 8, ready: true },
-  { key: 'certification', label: 'Certification', icon: Award, phase: 9, ready: false },
-  { key: 'seo', label: 'SEO', icon: Globe, phase: 9, ready: false },
+  { key: 'certification', label: 'Certification', icon: Award, phase: 9, ready: true },
+  { key: 'seo', label: 'SEO', icon: Globe, phase: 9, ready: true },
   { key: 'preview', label: 'Preview & Quality Check', icon: Eye, phase: 9, ready: true },
   { key: 'analytics', label: 'Analytics', icon: BarChart3, phase: 10, ready: true },
 ];
@@ -129,6 +131,24 @@ export default function CourseBuilderWorkspace() {
         instructor_name: c.instructor_name || '',
         instructor_role: c.instructor_role || '',
         certificate_available: Boolean(c.certificate_available),
+        require_project_approval: Boolean(c.require_project_approval),
+        completion_rules: c.completion_rules || null,
+        certificate_rules: c.certificate_rules || null,
+        certificate_template_id: c.certificate_template_id || '',
+        certificate_category_id: c.certificate_category_id || '',
+        certificate_display_name: c.certificate_display_name || '',
+        certificate_description: c.certificate_description || '',
+        seo_title: c.seo_title || '',
+        seo_description: c.seo_description || '',
+        canonical_url: c.canonical_url || '',
+        seo_index: c.seo_index !== false,
+        seo_follow: c.seo_follow !== false,
+        og_title: c.og_title || '',
+        og_description: c.og_description || '',
+        og_image_url: c.og_image_url || '',
+        twitter_title: c.twitter_title || '',
+        twitter_description: c.twitter_description || '',
+        twitter_image_url: c.twitter_image_url || '',
         publication_status: c.publication_status || 'draft',
         modules_count: c.modules_count || 0,
       });
@@ -168,6 +188,24 @@ export default function CourseBuilderWorkspace() {
       instructor_name: state.instructor_name?.trim() || null,
       instructor_role: state.instructor_role?.trim() || null,
       certificate_available: Boolean(state.certificate_available),
+      require_project_approval: Boolean(state.require_project_approval),
+      ...(state.completion_rules ? { completion_rules: state.completion_rules } : {}),
+      ...(state.certificate_rules ? { certificate_rules: state.certificate_rules } : {}),
+      certificate_template_id: state.certificate_template_id || null,
+      certificate_category_id: state.certificate_category_id || null,
+      certificate_display_name: state.certificate_display_name?.trim() || null,
+      certificate_description: state.certificate_description?.trim() || null,
+      seo_title: state.seo_title?.trim() || null,
+      seo_description: state.seo_description?.trim() || null,
+      canonical_url: state.canonical_url?.trim() || null,
+      seo_index: state.seo_index !== false,
+      seo_follow: state.seo_follow !== false,
+      og_title: state.og_title?.trim() || null,
+      og_description: state.og_description?.trim() || null,
+      og_image_url: state.og_image_url?.trim() || null,
+      twitter_title: state.twitter_title?.trim() || null,
+      twitter_description: state.twitter_description?.trim() || null,
+      twitter_image_url: state.twitter_image_url?.trim() || null,
     };
   }, []);
 
@@ -193,6 +231,15 @@ export default function CourseBuilderWorkspace() {
     setPublishErrors([]);
     setForm((prev) => {
       const next = { ...prev, [field]: value };
+      autosave.scheduleAutosave(next);
+      return next;
+    });
+  };
+
+  const handleFieldsPatch = (patch) => {
+    setPublishErrors([]);
+    setForm((prev) => {
+      const next = { ...prev, ...patch };
       autosave.scheduleAutosave(next);
       return next;
     });
@@ -627,6 +674,22 @@ export default function CourseBuilderWorkspace() {
               courseId={id}
               course={form}
               onCourseUpdated={(updated) => setForm((prev) => ({ ...prev, ...updated }))}
+            />
+          ) : activeSection.key === 'certification' ? (
+            <CourseCertificationSettings
+              courseId={id}
+              form={form}
+              onFieldsPatch={handleFieldsPatch}
+              autosave={autosave}
+              onSaveNow={() => autosave.saveNow(form)}
+              onNavigateSection={(secKey) => setSearchParams({ section: secKey })}
+            />
+          ) : activeSection.key === 'seo' ? (
+            <CourseSeoEditor
+              form={form}
+              onFieldChange={handleFieldChange}
+              autosave={autosave}
+              onSaveNow={() => autosave.saveNow(form)}
             />
           ) : activeSection.key === 'preview' ? (
             <CourseQualityDashboard

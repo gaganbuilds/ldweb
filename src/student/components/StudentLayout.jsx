@@ -82,7 +82,7 @@ export default function StudentLayout() {
     'Student';
   const avatarUrl = profile?.avatar_url || user?.user_metadata?.avatar_url || '';
   const initial = displayName.charAt(0).toUpperCase();
-  const completion = computeProfileCompletion(profile);
+  const completion = computeProfileCompletion(profile)?.percent ?? 0;
 
   const topNavItems = [
     { to: getAppUrl('/dashboard'), label: 'Home', end: true },

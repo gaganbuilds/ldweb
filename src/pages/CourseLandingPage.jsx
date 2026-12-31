@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
-import { useParams, Navigate } from 'react-router-dom';
+import { useParams, Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from '../admin/hooks/useAuth';
+import { supabase } from '../admin/services/supabase';
+import { getAppUrl } from '../utils/platformUrls';
 import SEOHead from '../components/SEOHead';
 import CourseHero from '../components/CourseHero';
 import CourseDetailsSection from '../components/CourseDetailsSection';
@@ -19,13 +22,48 @@ const PROGRAMS_LIST = Object.values(programsData).map((prog) => ({
 
 export default function CourseLandingPage({ defaultSlug = 'python-full-stack-development' }) {
   const { slug } = useParams();
+  const navigate = useNavigate();
+  const { session } = useAuth();
   const resolvedSlug = slug || defaultSlug;
   const course = getCourseLandingBySlug(resolvedSlug);
+  const [dbCourseSeo, setDbCourseSeo] = useState(null);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [selectedProgramName, setSelectedProgramName] = useState('');
 
+  const handleStartFreeAuth = () => {
+    const target = getAppUrl(session ? '/dashboard' : '/signin');
+    if (target.startsWith('http')) {
+      window.location.href = target;
+    } else {
+      navigate(target);
+    }
+  };
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [resolvedSlug]);
+
+  useEffect(() => {
+    let active = true;
+    const fetchPublishedSeo = async () => {
+      if (!resolvedSlug) return;
+      const { data } = await supabase
+        .from('courses')
+        .select(
+          'slug, title, short_description, thumbnail_url, publication_status, visibility, seo_title, seo_description, canonical_url, seo_index, seo_follow, og_title, og_description, og_image_url, twitter_title, twitter_description, twitter_image_url'
+        )
+        .eq('slug', resolvedSlug)
+        .eq('publication_status', 'published')
+        .neq('visibility', 'private')
+        .maybeSingle();
+      if (active) {
+        setDbCourseSeo(data || null);
+      }
+    };
+    fetchPublishedSeo();
+    return () => {
+      active = false;
+    };
   }, [resolvedSlug]);
 
   if (!course) {
@@ -37,26 +75,41 @@ export default function CourseLandingPage({ defaultSlug = 'python-full-stack-dev
     setIsEnquiryOpen(true);
   };
 
+  const resolvedSeoTitle = dbCourseSeo?.seo_title?.trim() || course.seoTitle;
+  const resolvedSeoDescription = dbCourseSeo?.seo_description?.trim() || course.description;
+  const resolvedCanonical =
+    dbCourseSeo?.canonical_url?.trim() || `https://www.learndepthacademy.com/courses/${course.slug}`;
+  const resolvedRobots = dbCourseSeo
+    ? `${dbCourseSeo.seo_index !== false ? 'index' : 'noindex'}, ${dbCourseSeo.seo_follow !== false ? 'follow' : 'nofollow'}`
+    : 'index, follow';
+
   return (
     <>
       <SEOHead
-        title={course.seoTitle}
-        description={course.description}
-        canonicalUrl={`https://www.learndepthacademy.com/courses/${course.slug}`}
+        title={resolvedSeoTitle}
+        description={resolvedSeoDescription}
+        canonicalUrl={resolvedCanonical}
+        robots={resolvedRobots}
+        ogTitle={dbCourseSeo?.og_title?.trim() || resolvedSeoTitle}
+        ogDescription={dbCourseSeo?.og_description?.trim() || resolvedSeoDescription}
+        ogImage={dbCourseSeo?.og_image_url?.trim() || dbCourseSeo?.thumbnail_url || '/logo.svg'}
+        twitterTitle={dbCourseSeo?.twitter_title?.trim() || dbCourseSeo?.og_title?.trim() || resolvedSeoTitle}
+        twitterDescription={dbCourseSeo?.twitter_description?.trim() || dbCourseSeo?.og_description?.trim() || resolvedSeoDescription}
+        twitterImage={dbCourseSeo?.twitter_image_url?.trim() || dbCourseSeo?.og_image_url?.trim() || dbCourseSeo?.thumbnail_url || '/logo.svg'}
       />
 
       <main>
         <CourseHero
           course={course}
-          onStartCourse={() => openEnquiry(course.enrollment.programName)}
+          onStartCourse={handleStartFreeAuth}
         />
         <CourseDetailsSection
           course={course}
-          onStartCourse={() => openEnquiry(course.enrollment.programName)}
+          onStartCourse={handleStartFreeAuth}
         />
         <CourseCurriculumSection
           course={course}
-          onStartCourse={() => openEnquiry(course.enrollment.programName)}
+          onStartCourse={handleStartFreeAuth}
         />
         <CourseReviewsSection course={course} />
         <CourseProPlusSection

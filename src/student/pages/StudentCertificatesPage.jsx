@@ -107,46 +107,66 @@ export default function StudentCertificatesPage() {
             <h3 style={{ margin: 0, fontSize: 16 }}>Eligible for Certificate Issuance</h3>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {eligibleCourses.map((ec) => (
-              <div
-                key={ec.id}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  background: '#ffffff',
-                  padding: '12px 14px',
-                  borderRadius: 10,
-                  border: '1px solid #d1fae5',
-                  gap: 12,
-                  flexWrap: 'wrap',
-                }}
-              >
-                <div>
-                  <strong style={{ display: 'block', fontSize: 14 }}>{ec.course_title}</strong>
-                  <span style={{ fontSize: 12, color: '#046848' }}>
-                    All required lessons, quizzes & project criteria completed
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="ld-primary-btn"
-                  style={{ width: 'auto' }}
-                  disabled={claimingId === ec.course_id}
-                  onClick={() => handleClaim(ec.course_id)}
+            {eligibleCourses.map((ec) => {
+              const requiresApproval = ec.course?.certificate_rules?.auto_issue === false;
+              return (
+                <div
+                  key={ec.id}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    background: '#ffffff',
+                    padding: '12px 14px',
+                    borderRadius: 10,
+                    border: '1px solid #d1fae5',
+                    gap: 12,
+                    flexWrap: 'wrap',
+                  }}
                 >
-                  {claimingId === ec.course_id ? (
-                    <>
-                      <Loader2 size={15} /> Generating...
-                    </>
+                  <div>
+                    <strong style={{ display: 'block', fontSize: 14 }}>{ec.course_title}</strong>
+                    <span style={{ fontSize: 12, color: '#046848' }}>
+                      {requiresApproval
+                        ? 'All requirements met — awaiting administrator approval for issuance'
+                        : 'All required lessons, quizzes & project criteria completed'}
+                    </span>
+                  </div>
+                  {requiresApproval ? (
+                    <span
+                      style={{
+                        fontSize: 12,
+                        fontWeight: 700,
+                        padding: '6px 12px',
+                        borderRadius: 999,
+                        background: '#fef3c7',
+                        color: '#92400e',
+                      }}
+                    >
+                      Pending Admin Approval
+                    </span>
                   ) : (
-                    <>
-                      <Award size={15} /> Claim Certificate
-                    </>
+                    <button
+                      type="button"
+                      className="ld-primary-btn"
+                      style={{ width: 'auto' }}
+                      disabled={claimingId === ec.course_id}
+                      onClick={() => handleClaim(ec.course_id)}
+                    >
+                      {claimingId === ec.course_id ? (
+                        <>
+                          <Loader2 size={15} /> Generating...
+                        </>
+                      ) : (
+                        <>
+                          <Award size={15} /> Claim Certificate
+                        </>
+                      )}
+                    </button>
                   )}
-                </button>
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
         </section>
       )}

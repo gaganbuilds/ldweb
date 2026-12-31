@@ -74,11 +74,23 @@ export const phase4Service = {
     }
 
     // Generate once and persist to Storage if owned by current user
-    const { data: tpl } = await supabase
-      .from('certificate_templates')
-      .select('*')
-      .eq('is_default', true)
-      .maybeSingle();
+    let tpl = null;
+    if (certificate.template_id) {
+      const { data: specificTpl } = await supabase
+        .from('certificate_templates')
+        .select('*')
+        .eq('id', certificate.template_id)
+        .maybeSingle();
+      tpl = specificTpl || null;
+    }
+    if (!tpl) {
+      const { data: defaultTpl } = await supabase
+        .from('certificate_templates')
+        .select('*')
+        .eq('is_default', true)
+        .maybeSingle();
+      tpl = defaultTpl || null;
+    }
 
     const blob = await generateCertificatePdfBlob(certificate, tpl || null);
     const ownerFolder = certificate.user_id || userIdForStorage;

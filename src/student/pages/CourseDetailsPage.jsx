@@ -21,6 +21,7 @@ import { courseMarketplaceService } from '../../services/courseMarketplaceServic
 import { courseRulesService } from '../../services/courseRulesService';
 import { supabase } from '../../admin/services/supabase';
 import { getAppUrl } from '../../utils/platformUrls';
+import SEOHead from '../../components/SEOHead';
 import ProgramEnquiryModal from '../../components/ProgramEnquiryModal';
 import CourseCard from '../components/CourseCard';
 
@@ -144,8 +145,39 @@ export default function CourseDetailsPage() {
   const modules = Array.isArray(course.modules) ? course.modules : [];
   const totalLessons = modules.reduce((sum, m) => sum + (m.lessons?.length || 0), 0);
 
+  const isPubliclyIndexable =
+    course.publication_status === 'published' &&
+    (course.visibility || 'public') === 'public';
+
+  const robotsDirective = isPubliclyIndexable
+    ? `${course.seo_index !== false ? 'index' : 'noindex'}, ${course.seo_follow !== false ? 'follow' : 'nofollow'}`
+    : 'noindex, nofollow';
+
+  const seoTitle =
+    (isPubliclyIndexable && course.seo_title?.trim()) ||
+    `${course.title} | LearnDepth Academy`;
+  const seoDescription =
+    (isPubliclyIndexable && course.seo_description?.trim()) ||
+    course.short_description ||
+    '';
+  const seoCanonical =
+    (isPubliclyIndexable && course.canonical_url?.trim()) ||
+    `https://www.learndepthacademy.com/courses/${course.slug}`;
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        canonicalUrl={seoCanonical}
+        robots={robotsDirective}
+        ogTitle={isPubliclyIndexable ? course.og_title?.trim() || seoTitle : seoTitle}
+        ogDescription={isPubliclyIndexable ? course.og_description?.trim() || seoDescription : seoDescription}
+        ogImage={(isPubliclyIndexable && course.og_image_url?.trim()) || course.thumbnail_url || '/logo.svg'}
+        twitterTitle={isPubliclyIndexable ? course.twitter_title?.trim() || course.og_title?.trim() || seoTitle : seoTitle}
+        twitterDescription={isPubliclyIndexable ? course.twitter_description?.trim() || course.og_description?.trim() || seoDescription : seoDescription}
+        twitterImage={(isPubliclyIndexable && (course.twitter_image_url?.trim() || course.og_image_url?.trim())) || course.thumbnail_url || '/logo.svg'}
+      />
       <div>
         <Link
           to={getAppUrl('/courses')}
@@ -633,10 +665,62 @@ export default function CourseDetailsPage() {
                 <span style={{ color: '#5b6b63' }}>Certificate</span>
                 <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                   <Award size={13} color="#046848" />{' '}
-                  {course.certificate_available ? 'Included' : 'Not Included'}
+                  {course.certificate_available && course.certificate_rules?.enabled !== false
+                    ? 'Included'
+                    : 'Not Included'}
                 </strong>
               </div>
             </div>
+
+            {course.certificate_available && course.certificate_rules?.enabled !== false && (
+              <div
+                style={{
+                  marginTop: 14,
+                  padding: '12px 14px',
+                  borderRadius: 10,
+                  background: '#f8faf9',
+                  border: '1px solid var(--ld-border)',
+                  fontSize: 12.5,
+                }}
+              >
+                <div style={{ fontWeight: 700, color: '#0f1f18', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <Award size={14} color="#046848" /> Certificate Eligibility
+                </div>
+                <ul style={{ margin: 0, paddingLeft: 16, color: '#475569', display: 'grid', gap: 4 }}>
+                  <li>
+                    Complete at least {course.certificate_rules?.min_progress_percent ?? 100}% of required lessons
+                  </li>
+                  {(course.completion_rules?.require_quizzes_passed ?? true) && (
+                    <li>
+                      Pass required quizzes (min {course.certificate_rules?.min_score_percent ?? 60}% score)
+                    </li>
+                  )}
+                  {course.completion_rules?.require_exercises_completed && (
+                    <li>Complete all required practical exercises</li>
+                  )}
+                  {(course.require_project_approval ||
+                    course.certificate_rules?.require_project_approval ||
+                    course.completion_rules?.require_projects_approved) && (
+                    <li>Submit and get approval on required course projects</li>
+                  )}
+                  <li>
+                    Issuance:{' '}
+                    {course.certificate_rules?.auto_issue === false
+                      ? 'Admin approval after eligibility'
+                      : 'Automatic upon eligibility'}
+                  </li>
+                </ul>
+                {enrollment && (
+                  <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--ld-border)', fontWeight: 600, color: enrollment.certificate_eligible ? '#046848' : '#5b6b63' }}>
+                    {enrollment.certificate_eligible
+                      ? course.certificate_rules?.auto_issue === false
+                        ? 'Status: Eligible — Pending Admin Approval'
+                        : 'Status: Eligible — Claim in Certificates'
+                      : `Your Progress: ${enrollment.progress_percent || 0}% completed`}
+                  </div>
+                )}
+              </div>
+            )}
 
             {skills.length > 0 && (
               <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--ld-border)' }}>

@@ -68,6 +68,20 @@ async function generateSitemap() {
         });
       }
 
+      // Fetch Published, Public, Indexable Courses
+      const { data: courses } = await supabase
+        .from('courses')
+        .select('slug, seo_index, visibility')
+        .eq('publication_status', 'published');
+
+      if (courses) {
+        courses
+          .filter((c) => (c.visibility || 'public') === 'public' && c.seo_index !== false)
+          .forEach((c) => {
+            addUrl(`${DOMAIN}/courses/${c.slug}`, 0.9, 'weekly');
+          });
+      }
+
     } catch (err) {
       console.error('Error fetching dynamic routes for sitemap:', err.message);
     }
