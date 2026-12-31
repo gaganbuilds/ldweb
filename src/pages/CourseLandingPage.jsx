@@ -4,6 +4,7 @@ import { useAuth } from '../admin/hooks/useAuth';
 import { supabase } from '../admin/services/supabase';
 import { getAppUrl } from '../utils/platformUrls';
 import SEOHead from '../components/SEOHead';
+import { buildCourseSchema } from '../utils/schemaBuilders';
 import CourseHero from '../components/CourseHero';
 import CourseDetailsSection from '../components/CourseDetailsSection';
 import CourseCurriculumSection from '../components/CourseCurriculumSection';
@@ -78,7 +79,7 @@ export default function CourseLandingPage({ defaultSlug = 'python-full-stack-dev
   const resolvedSeoTitle = dbCourseSeo?.seo_title?.trim() || course.seoTitle;
   const resolvedSeoDescription = dbCourseSeo?.seo_description?.trim() || course.description;
   const resolvedCanonical =
-    dbCourseSeo?.canonical_url?.trim() || `https://www.learndepthacademy.com/courses/${course.slug}`;
+    dbCourseSeo?.canonical_url?.trim() || `https://learndepthacademy.com/courses/${course.slug}`;
   const resolvedRobots = dbCourseSeo
     ? `${dbCourseSeo.seo_index !== false ? 'index' : 'noindex'}, ${dbCourseSeo.seo_follow !== false ? 'follow' : 'nofollow'}`
     : 'index, follow';
@@ -96,6 +97,12 @@ export default function CourseLandingPage({ defaultSlug = 'python-full-stack-dev
         twitterTitle={dbCourseSeo?.twitter_title?.trim() || dbCourseSeo?.og_title?.trim() || resolvedSeoTitle}
         twitterDescription={dbCourseSeo?.twitter_description?.trim() || dbCourseSeo?.og_description?.trim() || resolvedSeoDescription}
         twitterImage={dbCourseSeo?.twitter_image_url?.trim() || dbCourseSeo?.og_image_url?.trim() || dbCourseSeo?.thumbnail_url || '/logo.svg'}
+        schema={buildCourseSchema({ ...course, ...(dbCourseSeo || {}) })}
+        breadcrumbs={[
+          { name: 'Home', url: 'https://learndepthacademy.com/' },
+          { name: 'Courses', url: 'https://learndepthacademy.com/courses/python-full-stack-development' },
+          { name: course.fullTitle || course.title, url: resolvedCanonical },
+        ]}
       />
 
       <main>

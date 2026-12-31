@@ -13,15 +13,18 @@ import {
   FileText,
   FolderKanban,
   FolderOpen,
+  Globe,
   GraduationCap,
   Handshake,
   Inbox,
+  KeyRound,
   LayoutDashboard,
   LogOut,
   Megaphone,
   MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
+  Search,
   Tag,
   Users,
 } from 'lucide-react';
@@ -90,6 +93,16 @@ const NAV_GROUPS = [
       { to: '/admin/ads', label: 'Ad Blocks', icon: Megaphone },
     ],
   },
+  {
+    key: 'seo',
+    title: 'SEO & Growth',
+    items: [
+      { to: '/admin/seo', label: 'SEO Dashboard', icon: Search, end: true },
+      { to: '/admin/seo/pages', label: 'SEO Page Manager', icon: Globe },
+      { to: '/admin/seo/keywords', label: 'Keyword Mapping', icon: KeyRound },
+      { to: '/admin/seo/search-console', label: 'Search Console', icon: BarChart3 },
+    ],
+  },
 ];
 
 export default function AdminSidebar({ isOpen, collapsed, onToggleCollapse, onClose }) {
@@ -97,7 +110,7 @@ export default function AdminSidebar({ isOpen, collapsed, onToggleCollapse, onCl
   const location = useLocation();
 
   const [openGroups, setOpenGroups] = useState(() => {
-    const initial = { learning: true, people: true, memberships: true, careers: false, cms: false };
+    const initial = { learning: true, people: true, memberships: true, careers: false, cms: false, seo: true };
     NAV_GROUPS.forEach((grp) => {
       if (grp.items.some((it) => location.pathname.startsWith(it.to))) {
         initial[grp.key] = true;

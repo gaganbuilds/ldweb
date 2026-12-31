@@ -1,111 +1,183 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.learndepthacademy.com/</loc>
-    <lastmod>2026-12-31T16:19:11.215Z</lastmod>
+    <loc>https://learndepthacademy.com/</loc>
     <changefreq>daily</changefreq>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/about</loc>
-    <lastmod>2026-12-31T16:19:11.219Z</lastmod>
+    <loc>https://learndepthacademy.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/careers</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
+    <loc>https://learndepthacademy.com/ai-for-students</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/hire-from-us</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
+    <loc>https://learndepthacademy.com/data-science</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/python-bootcamp</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/universities</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/programs/data-science</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
+    <loc>https://learndepthacademy.com/hire-from-us</loc>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/pricing</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/careers</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/blog</loc>
+    <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/programs/machine-learning</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
+    <loc>https://learndepthacademy.com/campus-ambassador</loc>
     <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/courses/python-full-stack-development</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/programs/generative-ai</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/introduction-to-sql</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/programs/full-stack-development</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/full-stack-development</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/programs/dsa</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/python</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/programs/python</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/data-science</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/internships/machine-learning</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/machine-learning</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/internships/data-science</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/generative-ai</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/internships/python</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/introduction-to-artificial-intelligence</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/internships/web-development</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/introduction-to-python-programming</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/internships/app-development</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/introduction-to-full-stack-development</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/internships/ai</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/introduction-to-java-programming</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/internships/java</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://learndepthacademy.com/courses/introduction-to-ai-automation</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.learndepthacademy.com/internships/sales-marketing</loc>
-    <lastmod>2026-12-31T16:19:11.220Z</lastmod>
+    <loc>https://learndepthacademy.com/roadmaps/ai-engineer</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/roadmaps/data-analyst</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/roadmaps/generative-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/roadmaps/java-full-stack</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/roadmaps/python-full-stack</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/internships/machine-learning</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/internships/data-science</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/internships/python</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/internships/web-development</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/internships/app-development</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/internships/ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/internships/java</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learndepthacademy.com/internships/sales-marketing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

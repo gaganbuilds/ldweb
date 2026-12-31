@@ -1,8 +1,8 @@
-import { generativeAiRoadmap } from './roadmaps/generativeAiRoadmap';
-import { pythonFullStackRoadmap } from './roadmaps/pythonFullStackRoadmap';
-import { javaFullStackRoadmap } from './roadmaps/javaFullStackRoadmap';
-import { dataAnalystRoadmap } from './roadmaps/dataAnalystRoadmap';
-import { aiEngineerRoadmap } from './roadmaps/aiEngineerRoadmap';
+import { generativeAiRoadmap } from './roadmaps/generativeAiRoadmap.js';
+import { pythonFullStackRoadmap } from './roadmaps/pythonFullStackRoadmap.js';
+import { javaFullStackRoadmap } from './roadmaps/javaFullStackRoadmap.js';
+import { dataAnalystRoadmap } from './roadmaps/dataAnalystRoadmap.js';
+import { aiEngineerRoadmap } from './roadmaps/aiEngineerRoadmap.js';
 
 export const roadmapsData = {
   'generative-ai': generativeAiRoadmap,
@@ -11,6 +11,8 @@ export const roadmapsData = {
   'data-analyst': dataAnalystRoadmap,
   'ai-engineer': aiEngineerRoadmap
 };
+
+export const roadmapsList = Object.values(roadmapsData);
 
 export function getRoadmapBySlug(slug) {
   return roadmapsData[slug] || null;

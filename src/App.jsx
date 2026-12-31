@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
@@ -99,6 +100,11 @@ import JobList from './admin/pages/careers/JobList';
 import JobForm from './admin/pages/careers/JobForm';
 import ApplicationList from './admin/pages/careers/ApplicationList';
 import ApplicationDetail from './admin/pages/careers/ApplicationDetail';
+const BlogIndexPage = lazy(() => import('./pages/BlogIndexPage'));
+const AdminSeoDashboard = lazy(() => import('./admin/pages/seo/AdminSeoDashboard'));
+const AdminSeoPageManager = lazy(() => import('./admin/pages/seo/AdminSeoPageManager'));
+const AdminKeywordManager = lazy(() => import('./admin/pages/seo/AdminKeywordManager'));
+const AdminSearchConsolePage = lazy(() => import('./admin/pages/seo/AdminSearchConsolePage'));
 import BottomContactBar from './components/BottomContactBar';
 import GoogleReviewsTab from './components/GoogleReviewsTab';
 import ApplyInternshipsTab from './components/ApplyInternshipsTab';
@@ -124,6 +130,7 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <Suspense fallback={<div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Loading...</div>}>
         <Routes>
           {appDomain ? (
             <>
@@ -160,6 +167,7 @@ function App() {
               {/* Public Routes */}
               <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutUs />} />
+          <Route path="/blog" element={<BlogIndexPage />} />
           <Route path="/blog/:slug" element={<BlogDetails />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/careers/jobs" element={<Careers />} />
@@ -355,12 +363,19 @@ function App() {
               <Route path="job-categories/:id/edit" element={<JobCategoryForm />} />
               <Route path="applications" element={<ApplicationList />} />
               <Route path="applications/:id" element={<ApplicationDetail />} />
+
+              {/* SEO & Organic Growth */}
+              <Route path="seo" element={<AdminSeoDashboard />} />
+              <Route path="seo/pages" element={<AdminSeoPageManager />} />
+              <Route path="seo/keywords" element={<AdminKeywordManager />} />
+              <Route path="seo/search-console" element={<AdminSearchConsolePage />} />
             </Route>
           </Route>
           
           {/* Fallback */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
         <PublicWidgets />
       </BrowserRouter>
     </AuthProvider>

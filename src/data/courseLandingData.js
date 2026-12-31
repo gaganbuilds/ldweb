@@ -1313,3 +1313,5 @@ export function getRelatedCourses(currentSlug, limit = 4) {
 
   return selected;
 }
+
+export const courseLandingList = Object.values(courseLandingData);

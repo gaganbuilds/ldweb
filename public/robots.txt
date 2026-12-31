@@ -2,10 +2,22 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
-Disallow: /*?*
+Disallow: /app/
+Disallow: /signin
+Disallow: /signup
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /auth/callback
+Disallow: /dashboard
+Disallow: /my-learning
+Disallow: /profile
+Disallow: /settings
+Disallow: /courses/*/learn
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin/
+Disallow: /app/
 
-Sitemap: https://www.learndepthacademy.com/sitemap.xml
+Sitemap: https://learndepthacademy.com/sitemap.xml

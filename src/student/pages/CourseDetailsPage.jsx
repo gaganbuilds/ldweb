@@ -22,6 +22,7 @@ import { courseRulesService } from '../../services/courseRulesService';
 import { supabase } from '../../admin/services/supabase';
 import { getAppUrl } from '../../utils/platformUrls';
 import SEOHead from '../../components/SEOHead';
+import { buildCourseSchema } from '../../utils/schemaBuilders';
 import ProgramEnquiryModal from '../../components/ProgramEnquiryModal';
 import CourseCard from '../components/CourseCard';
 
@@ -162,7 +163,7 @@ export default function CourseDetailsPage() {
     '';
   const seoCanonical =
     (isPubliclyIndexable && course.canonical_url?.trim()) ||
-    `https://www.learndepthacademy.com/courses/${course.slug}`;
+    `https://learndepthacademy.com/courses/${course.slug}`;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
@@ -177,6 +178,7 @@ export default function CourseDetailsPage() {
         twitterTitle={isPubliclyIndexable ? course.twitter_title?.trim() || course.og_title?.trim() || seoTitle : seoTitle}
         twitterDescription={isPubliclyIndexable ? course.twitter_description?.trim() || course.og_description?.trim() || seoDescription : seoDescription}
         twitterImage={(isPubliclyIndexable && (course.twitter_image_url?.trim() || course.og_image_url?.trim())) || course.thumbnail_url || '/logo.svg'}
+        schema={isPubliclyIndexable ? buildCourseSchema(course) : undefined}
       />
       <div>
         <Link
