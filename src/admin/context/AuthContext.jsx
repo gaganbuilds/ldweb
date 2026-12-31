@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useEffect, useState } from 'react';
 import { supabase } from '../services/supabase';
-import { setRememberMePreference } from '../../services/sharedAuthStorage';
+import { setRememberMePreference, sharedAuthStorage } from '../../services/sharedAuthStorage';
 import { getAuthCallbackUrl, getResetPasswordUrl } from '../../utils/platformUrls';
 
 export const AuthContext = createContext({
@@ -107,11 +107,36 @@ export const AuthProvider = ({ children }) => {
 
       if (sessionError) throw sessionError;
 
-      setSession(currentSession || null);
-      setUser(currentSession?.user || null);
+      // Cross-subdomain cookie sync: if another subdomain updated or cleared the shared cookie,
+      // reconcile Supabase in-memory session with sharedAuthStorage.
+      let resolvedSession = currentSession || null;
+      const rawStored = sharedAuthStorage.getItem('ld-auth-session');
+      if (!rawStored && resolvedSession) {
+        // Shared cookie was cleared on another subdomain (e.g. logout)
+        await supabase.auth.signOut({ scope: 'local' });
+        resolvedSession = null;
+      } else if (rawStored && !resolvedSession) {
+        try {
+          const parsed = JSON.parse(rawStored);
+          if (parsed?.access_token && parsed?.refresh_token) {
+            const { data: restored } = await supabase.auth.setSession({
+              access_token: parsed.access_token,
+              refresh_token: parsed.refresh_token,
+            });
+            if (restored?.session) {
+              resolvedSession = restored.session;
+            }
+          }
+        } catch {
+          // Ignore malformed storage JSON
+        }
+      }
 
-      if (currentSession?.user) {
-        await fetchProfileForUser(currentSession.user);
+      setSession(resolvedSession);
+      setUser(resolvedSession?.user || null);
+
+      if (resolvedSession?.user) {
+        await fetchProfileForUser(resolvedSession.user);
       } else {
         setProfile(null);
       }

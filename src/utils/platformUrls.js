@@ -115,6 +115,15 @@ export function isSafeRedirectUrl(target) {
 }
 
 export function sanitizeRedirectTarget(target, fallback = '/dashboard') {
-  if (isSafeRedirectUrl(target)) return target.trim();
+  if (isSafeRedirectUrl(target)) {
+    const trimmed = target.trim();
+    const isSigninLoop =
+      trimmed === '/signin' ||
+      trimmed === '/app/signin' ||
+      trimmed.endsWith('/signin');
+    if (!isSigninLoop) {
+      return trimmed;
+    }
+  }
   return getAppUrl(fallback);
 }

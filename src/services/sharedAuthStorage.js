@@ -1,9 +1,11 @@
 // Cross-subdomain cookie storage adapter for Supabase Auth.
 // Shares session state across learndepthacademy.com and app.learndepthacademy.com
-// using chunked parent-domain cookies (SameSite=Lax, Secure on HTTPS),
+// using size-bounded chunked parent-domain cookies (SameSite=Lax, Secure on HTTPS),
 // with seamless localhost support for development.
 
-const CHUNK_SIZE = 3500;
+// Keep each encoded cookie value well below the 4096-byte browser per-cookie limit
+// (leaving headroom for cookie name, Path, Domain, Max-Age, SameSite, and Secure).
+const MAX_ENCODED_CHUNK_LEN = 3000;
 const COOKIE_MAX_AGE_REMEMBER = 60 * 60 * 24 * 30; // 30 days
 const REMEMBER_PREF_KEY = 'ld_remember_me';
 
@@ -35,23 +37,32 @@ function isRememberMeEnabled() {
   return true;
 }
 
+function safeDecodeURIComponent(str) {
+  try {
+    return decodeURIComponent(str);
+  } catch {
+    return str;
+  }
+}
+
 function parseCookies() {
   if (typeof document === 'undefined') return {};
   const map = {};
   const raw = document.cookie ? document.cookie.split('; ') : [];
   for (const part of raw) {
+    if (!part) continue;
     const eqIdx = part.indexOf('=');
     if (eqIdx === -1) continue;
-    const name = decodeURIComponent(part.slice(0, eqIdx));
-    const value = decodeURIComponent(part.slice(eqIdx + 1));
+    const name = safeDecodeURIComponent(part.slice(0, eqIdx));
+    const value = safeDecodeURIComponent(part.slice(eqIdx + 1));
     map[name] = value;
   }
   return map;
 }
 
-function writeCookie(name, value, maxAgeSeconds) {
+function writeCookie(name, value, maxAgeSeconds, domainOverride) {
   if (typeof document === 'undefined') return;
-  const domain = getRootCookieDomain();
+  const domain = domainOverride !== undefined ? domainOverride : getRootCookieDomain();
   const parts = [
     `${encodeURIComponent(name)}=${encodeURIComponent(value)}`,
     'Path=/',
@@ -66,7 +77,33 @@ function writeCookie(name, value, maxAgeSeconds) {
 }
 
 function deleteCookie(name) {
+  // Clear both parent-domain cookie and any legacy host-only cookie
   writeCookie(name, '', 0);
+  if (getRootCookieDomain()) {
+    writeCookie(name, '', 0, '');
+  }
+}
+
+/**
+ * Splits `value` into chunks whose `encodeURIComponent(chunk)` length never exceeds
+ * MAX_ENCODED_CHUNK_LEN bytes, preventing browsers from silently dropping >4KB cookies.
+ */
+function splitValueForCookies(value) {
+  const chunks = [];
+  let start = 0;
+  while (start < value.length) {
+    // Start with a conservative raw slice, then shrink if encoded length exceeds limit
+    let end = Math.min(value.length, start + MAX_ENCODED_CHUNK_LEN);
+    let slice = value.slice(start, end);
+    while (encodeURIComponent(slice).length > MAX_ENCODED_CHUNK_LEN && end > start + 1) {
+      const ratio = MAX_ENCODED_CHUNK_LEN / encodeURIComponent(slice).length;
+      end = Math.max(start + 1, start + Math.floor((end - start) * ratio * 0.95));
+      slice = value.slice(start, end);
+    }
+    chunks.push(slice);
+    start = end;
+  }
+  return chunks;
 }
 
 export function setRememberMePreference(remember) {
@@ -84,7 +121,7 @@ export const sharedAuthStorage = {
     if (typeof document === 'undefined') return null;
     const cookies = parseCookies();
 
-    if (cookies[key] !== undefined) {
+    if (cookies[key] !== undefined && cookies[key] !== '') {
       return cookies[key];
     }
 
@@ -112,16 +149,15 @@ export const sharedAuthStorage = {
     const remember = isRememberMeEnabled();
     const maxAge = remember ? COOKIE_MAX_AGE_REMEMBER : undefined;
 
-    // Clear previous chunks first
+    // Clear previous single/chunked cookies before writing
     this.removeItem(key);
 
-    if (value.length <= CHUNK_SIZE) {
-      writeCookie(key, value, maxAge);
+    const chunks = splitValueForCookies(String(value));
+    if (chunks.length === 1) {
+      writeCookie(key, chunks[0], maxAge);
     } else {
-      const totalChunks = Math.ceil(value.length / CHUNK_SIZE);
-      for (let i = 0; i < totalChunks; i += 1) {
-        const slice = value.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-        writeCookie(`${key}.${i}`, slice, maxAge);
+      for (let i = 0; i < chunks.length; i += 1) {
+        writeCookie(`${key}.${i}`, chunks[i], maxAge);
       }
     }
 
@@ -141,12 +177,17 @@ export const sharedAuthStorage = {
     const cookies = parseCookies();
     deleteCookie(key);
 
-    let index = 0;
-    while (cookies[`${key}.${index}`] !== undefined || index < 12) {
+    // Delete all existing chunk cookies matching `${key}.<index>` plus a safety range
+    const prefix = `${key}.`;
+    for (const name of Object.keys(cookies)) {
+      if (name.startsWith(prefix)) {
+        deleteCookie(name);
+      }
+    }
+    for (let index = 0; index < 12; index += 1) {
       if (cookies[`${key}.${index}`] !== undefined) {
         deleteCookie(`${key}.${index}`);
       }
-      index += 1;
     }
 
     try {
