@@ -336,3 +336,5 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 GRANT EXECUTE ON FUNCTION public.issue_course_certificate(UUID, UUID) TO authenticated;
+
+NOTIFY pgrst, 'reload schema';

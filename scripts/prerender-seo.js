@@ -160,6 +160,18 @@ async function prerenderSeo() {
       description: 'Verify the authenticity of an official LearnDepth Academy certificate using its unique certificate number.',
       robots: 'noindex, follow',
     },
+    {
+      route: '/privacy-policy',
+      title: 'Privacy Policy | LearnDepth Academy',
+      h1: 'Privacy Policy',
+      description: 'Learn how LearnDepth Academy collects, uses, stores, and protects personal information across our website and student platform.',
+    },
+    {
+      route: '/terms-of-service',
+      title: 'Terms of Service | LearnDepth Academy',
+      h1: 'Terms of Service',
+      description: 'Read LearnDepth Academy Terms of Service covering account eligibility, course access, intellectual property, project submissions, and certificates.',
+    },
   ].forEach(registerRoute);
 
   // 2. Static Course Landing Pages

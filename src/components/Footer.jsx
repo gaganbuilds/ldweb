@@ -1,4 +1,5 @@
 import { Phone, Mail, MessageCircle, Globe } from 'lucide-react';
+import { getPublicUrl } from '../utils/platformUrls';
 import { UPCOMING_BATCHES } from './UpcomingBatches';
 import styles from './Footer.module.css';
 
@@ -223,9 +224,8 @@ export default function Footer() {
           {/* COPYRIGHT & LEGAL BAR */}
           <div className={styles.legalBar}>
             <div className={styles.legalLinks}>
-              <a href="/terms" className={styles.legalLink}>Terms &amp; Conditions</a>
-              <a href="/privacy" className={styles.legalLink}>Privacy Policy</a>
-              <a href="/refund" className={styles.legalLink}>Refund Policy</a>
+              <a href={getPublicUrl('/privacy-policy')} className={styles.legalLink}>Privacy Policy</a>
+              <a href={getPublicUrl('/terms-of-service')} className={styles.legalLink}>Terms of Service</a>
             </div>
             <p className={styles.copyright}>
               &copy; {currentYear} LearnDepth Academy LLP. All Rights Reserved.

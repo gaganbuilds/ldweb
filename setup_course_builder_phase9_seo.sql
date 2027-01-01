@@ -23,3 +23,5 @@ COMMENT ON COLUMN public.courses.seo_description IS 'Custom meta description for
 COMMENT ON COLUMN public.courses.canonical_url IS 'Optional custom canonical URL for the public course page';
 COMMENT ON COLUMN public.courses.seo_index IS 'Whether search engines may index this published course (true = index, false = noindex)';
 COMMENT ON COLUMN public.courses.seo_follow IS 'Whether search engines may follow links on this course page (true = follow, false = nofollow)';
+
+NOTIFY pgrst, 'reload schema';

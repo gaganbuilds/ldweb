@@ -42,7 +42,7 @@ export const courseQualityService = {
       supabase.from('course_modules').select('*').eq('course_id', courseId).order('display_order', { ascending: true }),
       supabase.from('course_lessons').select('*, module:course_modules!inner(id, course_id, title)').eq('module.course_id', courseId).order('display_order', { ascending: true }),
       supabase.from('lesson_resources').select('id, lesson_id, title, resource_type, storage_path, external_url, file_size, mime_type').eq('course_id', courseId),
-      supabase.from('quizzes').select('id, title, passing_score, max_attempts, publication_status, questions:quiz_questions(id, marks)').eq('course_id', courseId),
+      supabase.from('quizzes').select('id, lesson_id, title, passing_score, max_attempts, publication_status, questions:quiz_questions(id, marks)').eq('course_id', courseId),
       supabase.from('practical_exercises').select('id, lesson_id, title, instructions, language, publication_status').eq('course_id', courseId),
       supabase.from('projects').select('id, title, instructions, deliverables, evaluation_type, publication_status, rubric:project_rubric_criteria(id)').eq('course_id', courseId),
       supabase.from('course_prerequisites').select('id, prerequisite_course_id, is_mandatory').eq('course_id', courseId),
@@ -72,8 +72,38 @@ export const courseQualityService = {
     });
 
     const quizMap = new Map(quizzes.map((q) => [q.id, q]));
+    const quizByLessonMap = new Map(quizzes.filter((q) => q.lesson_id).map((q) => [q.lesson_id, q]));
     const exerciseMap = new Map(exercises.map((e) => [e.id, e]));
+    const exByLessonMap = new Map(exercises.filter((e) => e.lesson_id).map((e) => [e.lesson_id, e]));
     const projectMap = new Map(projects.map((p) => [p.id, p]));
+
+    // Also resolve any quizzes/exercises/projects linked directly on lessons even if their course_id is null/different
+    const missingQuizIds = lessons.map((l) => l.quiz_id).filter((qid) => qid && !quizMap.has(qid));
+    const missingExIds = lessons.map((l) => l.exercise_id).filter((eid) => eid && !exerciseMap.has(eid));
+    const missingProjIds = lessons.map((l) => l.project_id).filter((pid) => pid && !projectMap.has(pid));
+
+    if (missingQuizIds.length > 0 || missingExIds.length > 0 || missingProjIds.length > 0) {
+      const [extraQ, extraEx, extraProj] = await Promise.all([
+        missingQuizIds.length > 0
+          ? supabase.from('quizzes').select('id, lesson_id, title, passing_score, max_attempts, publication_status, questions:quiz_questions(id, marks)').in('id', missingQuizIds)
+          : Promise.resolve({ data: [] }),
+        missingExIds.length > 0
+          ? supabase.from('practical_exercises').select('id, lesson_id, title, instructions, language, publication_status').in('id', missingExIds)
+          : Promise.resolve({ data: [] }),
+        missingProjIds.length > 0
+          ? supabase.from('projects').select('id, title, instructions, deliverables, evaluation_type, publication_status, rubric:project_rubric_criteria(id)').in('id', missingProjIds)
+          : Promise.resolve({ data: [] }),
+      ]);
+      (extraQ.data || []).forEach((q) => {
+        quizMap.set(q.id, q);
+        if (q.lesson_id) quizByLessonMap.set(q.lesson_id, q);
+      });
+      (extraEx.data || []).forEach((e) => {
+        exerciseMap.set(e.id, e);
+        if (e.lesson_id) exByLessonMap.set(e.lesson_id, e);
+      });
+      (extraProj.data || []).forEach((p) => projectMap.set(p.id, p));
+    }
 
     const issues = [];
     const addIssue = (severity, category, title, message, fixSection, fixLessonId = null) => {
@@ -183,17 +213,16 @@ export const courseQualityService = {
           });
         }
       } else if (type === 'quiz') {
-        const quiz = lesson.quiz_id ? quizMap.get(lesson.quiz_id) : null;
+        const quiz = (lesson.quiz_id ? quizMap.get(lesson.quiz_id) : null) || quizByLessonMap.get(lesson.id) || null;
         if (!quiz) {
           unconfiguredAssessments += 1;
-          brokenReferences += 1;
-          addIssue(sev, 'assessments', `Unlinked Quiz: ${lesson.title}`, 'Quiz lesson is not linked to a quiz.', 'assessments');
+          addIssue('warning', 'assessments', `Unlinked Quiz: ${lesson.title}`, 'Quiz lesson is not linked to a quiz yet (non-blocking).', 'assessments');
         } else if (!quiz.questions || quiz.questions.length === 0) {
           unconfiguredAssessments += 1;
-          addIssue(sev, 'assessments', `Empty Quiz: ${quiz.title}`, 'Quiz has 0 questions configured.', 'assessments');
+          addIssue('warning', 'assessments', `Empty Quiz: ${quiz.title}`, 'Quiz has 0 questions configured.', 'assessments');
         }
       } else if (type === 'exercise') {
-        const ex = lesson.exercise_id ? exerciseMap.get(lesson.exercise_id) : null;
+        const ex = (lesson.exercise_id ? exerciseMap.get(lesson.exercise_id) : null) || exByLessonMap.get(lesson.id) || null;
         if (!ex) {
           lessonsWithoutContent += 1;
           brokenReferences += 1;

@@ -101,6 +101,8 @@ import JobForm from './admin/pages/careers/JobForm';
 import ApplicationList from './admin/pages/careers/ApplicationList';
 import ApplicationDetail from './admin/pages/careers/ApplicationDetail';
 const BlogIndexPage = lazy(() => import('./pages/BlogIndexPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const TermsOfServicePage = lazy(() => import('./pages/TermsOfServicePage'));
 const AdminSeoDashboard = lazy(() => import('./admin/pages/seo/AdminSeoDashboard'));
 const AdminSeoPageManager = lazy(() => import('./admin/pages/seo/AdminSeoPageManager'));
 const AdminKeywordManager = lazy(() => import('./admin/pages/seo/AdminKeywordManager'));
@@ -141,6 +143,10 @@ function App() {
               <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/verify-email" element={<AuthCallbackPage />} />
               <Route path="/auth/callback" element={<AuthCallbackPage />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+              <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+              <Route path="/terms" element={<Navigate to="/terms-of-service" replace />} />
 
               <Route element={<StudentLayout />}>
                 <Route path="/courses" element={<ExploreCoursesPage />} />
@@ -167,6 +173,10 @@ function App() {
               {/* Public Routes */}
               <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutUs />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+          <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+          <Route path="/terms" element={<Navigate to="/terms-of-service" replace />} />
           <Route path="/blog" element={<BlogIndexPage />} />
           <Route path="/blog/:slug" element={<BlogDetails />} />
           <Route path="/careers" element={<Careers />} />

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, Loader2, LogIn } from 'lucide-react';
 import { useAuth } from '../../../admin/hooks/useAuth';
-import { getAppUrl, sanitizeRedirectTarget } from '../../../utils/platformUrls';
+import { getAppUrl, getPublicUrl, sanitizeRedirectTarget } from '../../../utils/platformUrls';
 import AuthShell from '../../components/AuthShell';
 
 export default function SignInPage() {
@@ -213,6 +213,17 @@ export default function SignInPage() {
         <Link to={getAppUrl('/signup')} className="ld-link">
           Create Account
         </Link>
+        <div style={{ marginTop: 10, fontSize: 12, color: '#64748b' }}>
+          By signing in, you agree to our{' '}
+          <a href={getPublicUrl('/terms-of-service')} target="_blank" rel="noopener noreferrer" className="ld-link">
+            Terms of Service
+          </a>{' '}
+          and{' '}
+          <a href={getPublicUrl('/privacy-policy')} target="_blank" rel="noopener noreferrer" className="ld-link">
+            Privacy Policy
+          </a>
+          .
+        </div>
       </div>
     </AuthShell>
   );

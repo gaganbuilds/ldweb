@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Eye, EyeOff, Loader2, UserPlus } from 'lucide-react';
 import { useAuth } from '../../../admin/hooks/useAuth';
-import { getAppUrl } from '../../../utils/platformUrls';
+import { getAppUrl, getPublicUrl } from '../../../utils/platformUrls';
 import AuthShell from '../../components/AuthShell';
 
 export default function SignUpPage() {
@@ -264,7 +264,25 @@ export default function SignUpPage() {
               onChange={(e) => setAcceptedTerms(e.target.checked)}
             />
             <span>
-              I agree to the LearnDepth Academy Terms of Service and Privacy Policy.
+              By creating an account, you agree to our{' '}
+              <a
+                href={getPublicUrl('/terms-of-service')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ld-link"
+              >
+                Terms of Service
+              </a>{' '}
+              and acknowledge our{' '}
+              <a
+                href={getPublicUrl('/privacy-policy')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ld-link"
+              >
+                Privacy Policy
+              </a>
+              .
             </span>
           </label>
         </div>

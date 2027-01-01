@@ -207,19 +207,41 @@ export const courseBuilderService = {
       payload = { ...payload, slug: cleanSlug };
     }
 
-    const updatePayload = {
+    let updatePayload = {
       ...payload,
       ...(userId ? { updated_by: userId } : {}),
     };
 
-    const { data, error } = await supabase
-      .from('courses')
-      .update(updatePayload)
-      .eq('id', id)
-      .select('*, category:course_categories(id, name, slug)')
-      .single();
+    for (let attempt = 0; attempt < 18; attempt += 1) {
+      const { data, error } = await supabase
+        .from('courses')
+        .update(updatePayload)
+        .eq('id', id)
+        .select('*, category:course_categories(id, name, slug)')
+        .single();
 
-    return { data, error };
+      if (!error) {
+        return { data, error: null };
+      }
+
+      const msg = String(error.message || '');
+      const colMatch = msg.match(/Could not find the '([^']+)' column of 'courses' in the schema cache/i);
+      if ((error.code === 'PGRST204' || colMatch) && colMatch?.[1] && colMatch[1] in updatePayload) {
+        console.warn(
+          `[courseBuilderService] Column "${colMatch[1]}" missing in Supabase schema cache. Run setup_course_builder_phase9_certification.sql / setup_course_builder_phase9_seo.sql and reload schema.`
+        );
+        const { [colMatch[1]]: _omitted, ...rest } = updatePayload;
+        updatePayload = rest;
+        continue;
+      }
+
+      return { data, error };
+    }
+
+    return {
+      data: null,
+      error: new Error('Could not save course: database schema is missing required columns.'),
+    };
   },
 
   async setCourseStatus(id, nextStatus, userId = null) {

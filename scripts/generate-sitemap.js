@@ -46,6 +46,8 @@ async function generateSitemap() {
     { path: '/careers', priority: 0.8, freq: 'weekly' },
     { path: '/blog', priority: 0.9, freq: 'daily' },
     { path: '/campus-ambassador', priority: 0.7, freq: 'monthly' },
+    { path: '/privacy-policy', priority: 0.4, freq: 'monthly' },
+    { path: '/terms-of-service', priority: 0.4, freq: 'monthly' },
   ];
   staticRoutes.forEach((r) => addUrl(`${DOMAIN}${r.path}`, r.priority, r.freq));
 
